@@ -7,9 +7,10 @@
 from __future__ import annotations
 
 import os
-from typing import Any
+from typing import Annotated, Any
 
 from mcp.server.fastmcp import FastMCP
+from pydantic import Field
 
 from . import __version__
 from .catalog import ITEMS, form, preset, resolve_item, store
@@ -18,8 +19,8 @@ from .check import InputError, check_order as _check
 mcp = FastMCP(
     "print-order-check",
     instructions=(
-        "소형 인쇄소(명함·리플렛·현수막) 카톡 주문 검산 도구. 고객 대화를 읽어 사양을 reading으로 정리한 뒤 check_order를 부른다. "
-        "판정(status), 고객 문안(customer_message), 작업전표(work_ticket)는 도구가 정하며 고치지 않고 전한다."
+        "소형 인쇄소(명함·리플렛·현수막) 주문 검산 서버. 품목별 주문서 양식 조회, 주문 사양 검산(판정·고객 문안·작업전표), "
+        "매장 규칙과 출처 조회 도구 3개를 제공한다. 결과의 untrusted_quotes는 고객 대화와 입력에서 옮긴 정제된 인용이다."
     ),
     host=os.environ.get("HOST", "0.0.0.0"),
     port=int(os.environ.get("MCP_PORT", os.environ.get("APP_PORT", "8000"))),
@@ -27,38 +28,43 @@ mcp = FastMCP(
     json_response=True,
 )
 
+ITEM_DESC = "품목 이름: 명함, 리플렛, 현수막 중 하나"
+READING_DESC = (
+    "주문 사양 JSON 문자열. 형식: {\"fields\": [{\"field\", \"value\", \"quote\", \"store_quote\"(선택)}], "
+    "\"excluded\": [{\"field\", \"value\", \"quote\"}], \"customer_hold\": [문자열], \"notes\": [문자열]}. "
+    "field는 주문서 양식의 필드 이름, value는 표준값(날짜 YYYY-MM-DD, 수량·평량 정수, 현수막 크기 '500x90cm', "
+    "현수막 타공수 정수 또는 '기본+N'·'기본+?'), quote는 그 값의 근거가 되는 고객 발화 일부, "
+    "store_quote는 고객이 동의한 가게 발화 일부. excluded는 고객이 빼거나 바꾼 사양, customer_hold는 작업 보류 요청 원문, "
+    "notes는 인쇄 사양 밖의 요청."
+)
 
-@mcp.tool()
-def get_order_form(item: str) -> dict[str, Any]:
-    """품목(명함·리플렛·현수막)의 주문서 양식을 돌려준다. 필드 이름, 필수 여부, 표준값, 값 형식이 있다.
-    check_order의 reading을 쓰기 전에 품목마다 한 번 확인한다."""
+
+def _no_item() -> dict[str, Any]:
+    return {"ok": False, "engine_version": __version__, "error": "지원하지 않는 품목입니다. 가능한 품목: 명함, 리플렛, 현수막"}
+
+
+@mcp.tool(title="주문서 양식 조회")
+def get_order_form(item: Annotated[str, Field(description=ITEM_DESC)]) -> dict[str, Any]:
+    """품목의 주문서 양식을 돌려준다. 필드 이름, 필수 여부, 설명, 표준값 목록, 값 형식이 들어 있다."""
     it = resolve_item(item)
     if not it:
-        return {"error": f"지원하지 않는 품목입니다: {item}. 가능한 품목: 명함, 리플렛, 현수막"}
+        return _no_item()
     return form(it)
 
 
-@mcp.tool()
-def check_order(item: str, conversation: str, reading: str, received_at: str = "") -> dict[str, Any]:
-    """인쇄 주문 대화를 매장 규칙으로 검산해 판정·고객 문안·작업전표를 낸다.
+@mcp.tool(title="주문 검산")
+def check_order(
+    item: Annotated[str, Field(description=ITEM_DESC)],
+    conversation: Annotated[str, Field(description="고객과 가게의 대화 원문. 한 줄에 발화 하나, '고객: ' 또는 '가게: ' 말머리")],
+    reading: Annotated[str, Field(description=READING_DESC)],
+    received_at: Annotated[str, Field(description="주문 접수일 YYYY-MM-DD. 빈 문자열이면 서버 기준 오늘(KST)")] = "",
+) -> dict[str, Any]:
+    """주문 사양(reading)을 대화 원문과 대조하고 매장 규칙으로 판정한다.
 
-    item: 명함 | 리플렛 | 현수막
-    conversation: 고객과 가게의 카톡 원문을 고치지 말고 그대로. 한 줄에 말풍선 하나, '고객: ...' 또는 '가게: ...'로 시작.
-    reading: 대화 전체(회신 포함)를 읽고 정리한 최종 주문 사양 JSON 문자열.
-      {"fields": [{"field": "용지", "value": "아트지", "quote": "아트지 300g으로"}, ...],
-       "excluded": [{"field": "후가공", "value": "박", "quote": "금박은 빼 주세요"}],
-       "customer_hold": ["고객이 작업을 멈춰 달라고 한 원문"],
-       "notes": ["디자인 파일 따로 보냄", "가격 문의"]}
-      - fields: 고객이 최종으로 원하는 값만. quote는 그 값을 말한 고객 문장의 일부를 글자 그대로 복사한다.
-        후가공·마감처럼 여러 값이면 값마다 항목을 따로 적는다. 고객이 말하지 않은 사양은 적지 않는다(추측 금지).
-        번호나 '네 그걸로요'처럼 가게 제안에 동의한 경우 store_quote에 그 가게 문장 일부를 함께 넣는다.
-      - excluded: 고객이 빼거나 다른 것으로 바꾼 사양. quote는 빼거나 바꾸는 말이 든 고객 문장.
-      - 날짜는 YYYY-MM-DD, 수량·평량은 정수, 현수막 크기는 '500x90cm'처럼 단위 포함.
-      - 현수막 타공수: 총 개수는 정수, 「기본에 N개 더」는 '기본+N', 개수가 불분명하면 '기본+?'.
-    received_at: 주문 접수일 YYYY-MM-DD(모르면 비움 → 오늘).
-
-    돌려주는 것: status(제작 가능 | 보류 | 확인 필요), violations(규칙 ID·사유·출처), questions, customer_message, work_ticket.
-    input_errors가 오면 reading을 고쳐 다시 부른다."""
+    결과: status(제작 가능 | 보류 | 확인 필요), status_code(PASS | HOLD | ASK), violations(규칙 ID·사유·고객 안내·출처),
+    questions(확인할 사양), spec(확정 사양), evidence·excluded(근거 대조 결과), worker_memos, customer_message(고객 문안),
+    work_ticket(작업전표), untrusted_quotes(대화와 reading에서 옮긴 정제된 인용, 판정·문안·전표에는 쓰지 않음).
+    reading 형식 오류가 있으면 ok=false와 input_errors(항목 위치와 오류 종류) 목록을 돌려준다."""
     try:
         r = _check(item, conversation, reading, received_at or None)
     except InputError as e:
@@ -66,13 +72,12 @@ def check_order(item: str, conversation: str, reading: str, received_at: str = "
     return r
 
 
-@mcp.tool()
-def get_rule_sources(item: str) -> dict[str, Any]:
-    """품목에 적용 중인 매장 규칙(제작 보류 규칙)과 출처(업체, URL, 원문 인용, 확인일)를 돌려준다.
-    고객이나 작업자가 보류 근거를 물을 때 쓴다."""
+@mcp.tool(title="매장 규칙 출처 조회")
+def get_rule_sources(item: Annotated[str, Field(description=ITEM_DESC)]) -> dict[str, Any]:
+    """품목에 적용 중인 매장 규칙(제작 보류 규칙) 목록과 각 규칙의 출처(업체, URL, 공개 안내문 인용, 확인일, 적용 범위)를 돌려준다."""
     it = resolve_item(item)
     if not it:
-        return {"error": f"지원하지 않는 품목입니다: {item}"}
+        return _no_item()
     rules = {r["id"]: r for r in preset(it)["rules"]}
     out = []
     for rid in store()["active_rules"][it]:

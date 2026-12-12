@@ -262,7 +262,7 @@ def test_fold_line_phrase_is_not_folding_mention():
 
 
 def test_excluded_flag_shows_quote_not_value():
-    """뺀 오시는 「오시 넣음」처럼 거꾸로 읽히지 않게 값 없이 고객 원문만 적는다."""
+    """뺀 오시는 「오시 넣음」처럼 거꾸로 읽히지 않게 값 없이 적고, 고객 원문은 untrusted_quotes에만 둔다(1.0.3)."""
     conv = "고객: 리플렛 A4 3단 접지로 1000부요. 아트지 200g 양면으로 12월 29일까지요\n고객: 오시는 빼주세요"
     reading = json.dumps({"fields": [
         {"field": "규격", "value": "A4", "quote": "리플렛 A4"}, {"field": "접지", "value": "3단", "quote": "3단 접지로"},
@@ -272,8 +272,9 @@ def test_excluded_flag_shows_quote_not_value():
         "excluded": [{"field": "오시", "value": True, "quote": "오시는 빼주세요"}]}, ensure_ascii=False)
     r = check_order("리플렛", conv, reading, "2026-12-12")
     assert r["status_code"] == "HOLD"
-    assert "오시 «오시는 빼주세요»" in r["work_ticket"]
-    assert "오시 넣음 «" not in r["work_ticket"]
+    assert "고객이 뺀·바꾼 사양" in r["work_ticket"] and "\n  오시\n" in r["work_ticket"]
+    assert "오시 넣음" not in r["work_ticket"] and "«" not in r["work_ticket"]
+    assert {"field": "오시", "text": "오시는 빼주세요"} in r["untrusted_quotes"]["excluded"]
 
 
 def test_heavy_fold_without_crease_mention_gets_worker_memo():

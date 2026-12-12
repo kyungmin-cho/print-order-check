@@ -1,6 +1,7 @@
 """주문 검산: 모델이 읽은 사양(reading)을 원문과 대조하고 매장 규칙으로 판정한다.
 
-같은 입력이면 같은 결과를 낸다(결정론). 모델은 이 결과의 상태·문안·전표를 그대로 전한다.
+같은 입력이면 같은 결과를 낸다(결정론). 판정·질문·고객 문안·작업전표 본문은 서버가 가진 값(필드 이름, 표준값,
+파싱한 숫자와 날짜, 규칙 문구)으로만 만든다. 고객 대화와 reading에서 온 글자는 정제해 untrusted_quotes에만 담는다.
 """
 from __future__ import annotations
 
@@ -13,6 +14,7 @@ from . import __version__
 from .catalog import (FIELD_NAMES, all_aliases, field_key, field_label, match_enum, normalize_value, parse_dims, preset,
                       required_fields, resolve_item, store)
 from .rules import MESH_HOLES, evaluate, fill
+from .sanitize import MAX_ITEMS, sanitize, sanitize_list
 from .verify import (Span, covered, find_quote, is_removal, norm, parse_conversation, sentinel_hits,
                      value_in_quote)
 
@@ -37,6 +39,35 @@ def _negated_after(msgs, span) -> bool:
     tail = re.split(r"[.!?\n,]", m.text[end:end + 24])[0]
     return NEG_AFTER.match(tail) is not None
 WEEK = "월화수목금토일"
+
+
+def _excl_name(it: str, key: str, nv: Any) -> str:
+    """뺀 사양 질문에 쓰는 이름. 서버가 정규화한 값만 쓴다."""
+    if nv is None or _is_flag(it, key):
+        return field_label(it, key)
+    return f"{field_label(it, key)} {_fmt(it, key, nv)}"
+
+
+def _mention_name(it: str, fld: str, text: str) -> str:
+    """빠뜨림 감시에 걸린 고객 낱말을 서버의 표준 이름으로 바꾼다(고객 글자는 쓰지 않는다)."""
+    label = field_label(it, fld)
+    v = match_enum(it, fld, text) if "values" in preset(it)["fields"].get(fld, {}) else None
+    if v is None and fld == "finishing" and it == "card":
+        v = "형압" if re.search(r"형압|엠보|눌러", text) else "박"
+    if v is None and "values" in preset(it)["fields"].get(fld, {}):
+        for cand, al in all_aliases(it, fld).items():
+            if any(norm(a) and norm(a) in norm(text) for a in al):
+                v = cand
+                break
+    if fld in ("weight_g", "hole_count"):
+        m = re.search(r"\d+", text)
+        if m:
+            return f"{label} {int(m.group())}{'g' if fld == 'weight_g' else '개'}"
+    if fld == "size" and it == "banner":
+        d = parse_dims(text)
+        if d:
+            return f"{label} {_fmt(it, 'size', d)}"
+    return f"{label}({v})" if v is not None and not isinstance(v, bool) else label
 
 
 class InputError(ValueError):
@@ -131,7 +162,7 @@ def _load_reading(reading: Any) -> dict:
     try:
         data = json.loads(s)
     except json.JSONDecodeError as e:
-        raise InputError(f"reading은 JSON 문자열이어야 합니다: {e}") from e
+        raise InputError(f"reading이 JSON으로 해석되지 않습니다(줄 {e.lineno}, 열 {e.colno}).") from e
     if not isinstance(data, dict):
         raise InputError("reading은 {\"fields\": [...], \"excluded\": [...]} 형태의 JSON 객체여야 합니다.")
     return data
@@ -167,13 +198,13 @@ def _fmt(item: str, key: str, v: Any) -> str:
 def check_order(item: str, conversation: str, reading: Any, received_at: str | None = None) -> dict[str, Any]:
     it = resolve_item(item)
     if not it:
-        raise InputError(f"지원하지 않는 품목입니다: {item}. 가능한 품목: 명함, 리플렛, 현수막")
+        raise InputError("지원하지 않는 품목입니다. 가능한 품목: 명함, 리플렛, 현수막")
     if not (conversation or "").strip():
-        raise InputError("conversation에 고객과 가게의 카톡 원문을 그대로 넣어 주세요.")
+        raise InputError("conversation이 비어 있습니다.")
     try:
         recv = dt.date.fromisoformat(received_at) if received_at else dt.datetime.now(KST).date()
     except ValueError as e:
-        raise InputError("received_at은 YYYY-MM-DD 형식입니다.") from e
+        raise InputError("received_at이 YYYY-MM-DD 형식이 아닙니다.") from e
     data = _load_reading(reading)
     msgs = parse_conversation(conversation)
     p = preset(it)
@@ -194,13 +225,13 @@ def check_order(item: str, conversation: str, reading: Any, received_at: str | N
 
     # 1. 확정 사양: 항목마다 검증하고, 실패한 항목은 같은 값이 다른 근거로 확인되면 보조 근거로만 쓴다
     failed: list[tuple[str, Any, str, str, str, list]] = []
-    for raw in data.get("fields", []) or []:
+    for fi, raw in enumerate(data.get("fields", []) or []):
         if not isinstance(raw, dict):
-            errors.append("fields의 각 항목은 {\"field\", \"value\", \"quote\"} 객체여야 합니다.")
+            errors.append(f"fields[{fi}]: 항목이 {{\"field\", \"value\", \"quote\"}} 객체가 아닙니다.")
             continue
         key = field_key(it, str(raw.get("field", "")))
         if not key:
-            errors.append(f"알 수 없는 필드 '{raw.get('field')}'. get_order_form으로 필드 이름을 확인하세요.")
+            errors.append(f"fields[{fi}]: field가 이 품목의 필드 이름이 아닙니다. 필드 이름 목록은 get_order_form 결과에 있습니다.")
             continue
         rawv = raw.get("value")
         if key == "hole_count" and isinstance(rawv, str) and re.match(r"\s*기본\s*[+＋]", rawv):
@@ -209,7 +240,7 @@ def check_order(item: str, conversation: str, reading: Any, received_at: str | N
         else:
             value, err = normalize_value(it, key, rawv)
         if err:
-            errors.append(err)
+            errors.append(f"fields[{fi}]: {err}")
             continue
         quote = str(raw.get("quote", "") or "")
         store_quote = str(raw.get("store_quote", "") or "")
@@ -226,11 +257,11 @@ def check_order(item: str, conversation: str, reading: Any, received_at: str | N
         if key not in LENIENT and not value_in_quote(it, key, value, quote, store_quote if store_ok else ""):
             other = _alias_owner(it, key, quote, value)
             if other is not None:
-                errors.append(f"「{quote}」은(는) {field_label(it, key)} '{other}'의 표현입니다. value를 '{other}'(으)로 고치거나, "
-                              f"'{value}'을(를) 말한 다른 고객 구절을 quote로 넣으세요.")
+                errors.append(f"fields[{fi}]: quote는 {field_label(it, key)} 표준값 '{other}'의 표현이고 value는 '{value}'입니다. "
+                              f"value와 quote가 같은 표준값을 가리켜야 합니다.")
                 continue
             failed.append((key, value, quote, "evidence.mismatch",
-                           f"말씀하신 「{quote}」을(를) {field_label(it, key)} {_fmt(it, key, value)}(으)로 이해했는데 맞을까요?", hits))
+                           f"{field_label(it, key)}을(를) {_fmt(it, key, value)}(으)로 이해했는데 맞을까요?", hits))
             continue
         msg_idx = max(h[0] for h in hits)
         if key == "deadline":
@@ -238,11 +269,11 @@ def check_order(item: str, conversation: str, reading: Any, received_at: str | N
             before = parsed and re.search(r"전에|전까지|이전|하루\s*전", quote) and (parsed - dt.timedelta(days=1)).isoformat() == value
             if parsed and parsed.isoformat() != value and not before:
                 failed.append((key, value, quote, "deadline.mismatch",
-                               f"납기를 「{quote}」(이)라고 하셨는데, {_fmt(it, key, parsed.isoformat())}이 맞을까요?", hits))
+                               f"말씀하신 납기를 {_fmt(it, key, parsed.isoformat())}(으)로 이해했는데, 이 날짜가 맞을까요?", hits))
                 continue
             if dt.date.fromisoformat(value) < recv:
                 failed.append((key, value, quote, "deadline.past",
-                               f"말씀하신 납기 「{quote}」가 접수일보다 앞섭니다. 받으실 날짜를 다시 알려 주세요.", hits))
+                               f"말씀하신 납기 {_fmt(it, key, value)}이(가) 접수일보다 앞섭니다. 받으실 날짜를 다시 알려 주세요.", hits))
                 continue
         spans_by_field.setdefault(key, []).extend(Span(*h) for h in hits)
         latest_msg[key] = max(latest_msg.get(key, -1), msg_idx)
@@ -282,12 +313,12 @@ def check_order(item: str, conversation: str, reading: Any, received_at: str | N
 
     restored: list[tuple[str, Any, str]] = []
     # 2. 뺀 사양. 단일 값 사양을 새 값으로 바꾼 경우는 새 값의 근거가 바꾼 말보다 앞서지 않으면 그대로 인정한다.
-    for raw in data.get("excluded", []) or []:
+    for xi, raw in enumerate(data.get("excluded", []) or []):
         if not isinstance(raw, dict):
             continue
         key = field_key(it, str(raw.get("field", "")))
         if not key:
-            errors.append(f"excluded의 알 수 없는 필드 '{raw.get('field')}'.")
+            errors.append(f"excluded[{xi}]: field가 이 품목의 필드 이름이 아닙니다. 필드 이름 목록은 get_order_form 결과에 있습니다.")
             continue
         quote = str(raw.get("quote", "") or "")
         hits = find_quote(msgs, quote)
@@ -296,7 +327,7 @@ def check_order(item: str, conversation: str, reading: Any, received_at: str | N
         if val is not None:
             nv, _ = normalize_value(it, key, val)
         if not hits:
-            ask("exclusion.unverified", key, f"{field_label(it, key)} {val or ''}을(를) 빼거나 바꾸시는 것이 맞는지 확인 부탁드립니다.", quote)
+            ask("exclusion.unverified", key, f"{_excl_name(it, key, nv)}을(를) 빼거나 바꾸시는 것이 맞는지 확인 부탁드립니다.", quote)
             continue
         q_msg = max(h[0] for h in hits)
         superseded = key not in MULTI and spec.get(key) is not None and spec.get(key) != nv and latest_msg.get(key, -1) >= q_msg
@@ -309,10 +340,9 @@ def check_order(item: str, conversation: str, reading: Any, received_at: str | N
                 elif key not in MULTI and spec.get(key) is None:
                     spec[key] = nv
                     restored.append((key, nv, quote))
-            ask("exclusion.unverified", key, f"{field_label(it, key)} {_fmt(it, key, nv) if nv is not None else (val or '')}을(를) "
-                f"빼거나 바꾸시는 것이 맞는지 확인 부탁드립니다.", quote)
+            ask("exclusion.unverified", key, f"{_excl_name(it, key, nv)}을(를) 빼거나 바꾸시는 것이 맞는지 확인 부탁드립니다.", quote)
             continue
-        excluded.append({"field": key, "value": nv if nv is not None else val, "quote": quote,
+        excluded.append({"field": key, "value": nv, "quote": quote,
                          "msg": q_msg, "spans": [Span(*h) for h in hits]})
         if _is_flag(it, key) and spec.get(key) is None:
             spec[key] = False  # 「오시는 빼 주세요」: 켜고 끄는 사양을 뺐으면 '없음'으로 판정한다
@@ -371,7 +401,7 @@ def check_order(item: str, conversation: str, reading: Any, received_at: str | N
         if (fld, text) in seen:
             continue
         seen.add((fld, text))
-        ask("mention.unread", fld, f"말씀하신 「{text}」을(를) 주문 사양에 어떻게 반영할지 확인 부탁드립니다.", text)
+        ask("mention.unread", fld, f"말씀하신 {_mention_name(it, fld, text)}을(를) 주문 사양에 어떻게 반영할지 확인 부탁드립니다.", text)
 
     if "finishing" in spec:
         spec["finishing"] = sorted(spec["finishing"])
@@ -386,8 +416,7 @@ def check_order(item: str, conversation: str, reading: Any, received_at: str | N
         elif spec.get("material") != "메쉬" and extra is None:
             ask("hole_count.amount", "hole_count", "기본 타공에 구멍을 몇 개 더 넣을지 정확한 개수를 알려 주세요.")
     if errors:
-        return {"ok": False, "engine_version": __version__, "input_errors": errors,
-                "instruction": "input_errors를 고쳐 check_order를 다시 부르세요. 고객에게 이 오류를 보여 주지 마세요."}
+        return {"ok": False, "engine_version": __version__, "input_errors": errors}
 
     # 4. 필수 사양
     asked_fields = {q["field"] for q in questions}
@@ -422,11 +451,11 @@ def check_order(item: str, conversation: str, reading: Any, received_at: str | N
     memos = [{"rule_id": r["id"], "note": fill(r.get("message", ""), values), "scope": r.get("scope")} for r in ev["memos"]]
 
     hold_req = [str(x) for x in (data.get("customer_hold") or []) if find_quote(msgs, str(x))]
+    raw_notes = [n for n in (data.get("notes") or []) if isinstance(n, (str, int, float))]
     status = "HOLD" if violations or hold_req else ("ASK" if questions else "PASS")
 
     order = list(FIELD_NAMES[it].values())
     spec_view = {field_label(it, k): _fmt(it, k, spec[k]) for k in sorted(spec, key=lambda k: order.index(k) if k in order else 99)}
-    notes = [str(n) for n in (data.get("notes") or [])][:8]
     result = {
         "ok": True,
         "engine_version": __version__,
@@ -435,17 +464,27 @@ def check_order(item: str, conversation: str, reading: Any, received_at: str | N
         "status": STATUS_KO[status],
         "status_code": status,
         "violations": violations,
-        "questions": questions,
-        "customer_hold": hold_req,
+        "questions": [{k: v for k, v in q.items() if k != "quote"} for q in questions],
+        "customer_hold_requested": bool(hold_req),
         "spec": spec_view,
         "spec_raw": spec,
-        "evidence": evidence,
+        "evidence": [{k: v for k, v in e.items() if k != "quote"} for e in evidence],
         "excluded": [{"field": field_label(it, e["field"]),
-                      # 켜고 끄는 사양은 모델이 적은 참/거짓이 '뺀 것'인지 '새 상태'인지 갈리므로 값을 적지 않고 고객 원문만 남긴다
-                      "value": "" if _is_flag(it, e["field"]) or e["value"] is None else _fmt(it, e["field"], e["value"]),
-                      "quote": e["quote"]} for e in excluded],
+                      # 켜고 끄는 사양은 모델이 적은 참/거짓이 '뺀 것'인지 '새 상태'인지 갈리므로 값을 적지 않는다
+                      "value": "" if _is_flag(it, e["field"]) or e["value"] is None else _fmt(it, e["field"], e["value"])}
+                     for e in excluded],
         "worker_memos": memos,
-        "notes": notes,
+        "notes_count": len(raw_notes),
+        # 고객 대화와 reading에서 옮긴 글자. 정제(역할 표기·지시 문구가 든 항목은 통째로 (정제됨), 줄바꿈·제어 문자 제거,
+        # 길이 제한)를 거친 자료이며 위의 판정·문안·전표에는 쓰지 않는다.
+        "untrusted_quotes": {
+            "evidence": [{"field": e["label"], "text": sanitize(e["quote"])} for e in evidence[:2 * MAX_ITEMS]],
+            "excluded": [{"field": field_label(it, e["field"]), "text": sanitize(e["quote"])} for e in excluded[:MAX_ITEMS]],
+            "questions": [{"field": q["label"], "code": q["code"], "text": sanitize(q["quote"])}
+                          for q in questions[:2 * MAX_ITEMS] if q.get("quote")],
+            "customer_hold": sanitize_list(hold_req),
+            "notes": sanitize_list(raw_notes),
+        },
     }
     result["customer_message"] = customer_message(it, result)
     result["work_ticket"] = work_ticket(it, result)
@@ -467,7 +506,7 @@ def customer_message(it: str, r: dict) -> str:
             lines.append(f"- {v['customer_text']}")
             if v["options"]:
                 lines.append("  가능한 방법: " + " / ".join(v["options"]))
-    if r.get("customer_hold"):
+    if r.get("customer_hold_requested"):
         lines.append(f"말씀하신 대로 {label} 작업은 진행하지 않고 기다리겠습니다.")
     if r["questions"]:
         if not lines:
@@ -482,16 +521,14 @@ def customer_message(it: str, r: dict) -> str:
 
 def work_ticket(it: str, r: dict) -> str:
     out = [f"[작업전표] {r['item']} · 접수 {r['received_at']} · 상태: {r['status']}"]
-    out.append("확정 사양 (근거 원문):")
-    ev = {}
-    for e in r["evidence"]:
-        ev.setdefault(e["label"], []).append(f"{e['value']} «{e['quote']}»")
+    out.append("확정 사양 (근거 대조 완료 표시: ✓):")
+    ev = {e["label"] for e in r["evidence"]}
     for k, v in r["spec"].items():
-        out.append(f"  {k}: {v}" + (f"   근거: {' / '.join(ev.get(k, []))}" if ev.get(k) else ""))
+        out.append(f"  {k}: {v}" + ("   ✓ 고객 원문 근거 있음" if k in ev else ""))
     if r["excluded"]:
-        out.append("고객이 뺀·바꾼 사양:")
+        out.append("고객이 뺀·바꾼 사양 (고객 원문 근거 있음):")
         for e in r["excluded"]:
-            out.append(f"  {e['field']} {e['value']} «{e['quote']}»".replace("  «", " «"))
+            out.append(f"  {e['field']} {e['value']}".rstrip())
     if r["violations"]:
         out.append("보류 사유:")
         for v in r["violations"]:
@@ -505,9 +542,9 @@ def work_ticket(it: str, r: dict) -> str:
         out.append("작업자 참고:")
         for m in r["worker_memos"]:
             out.append(f"  {m['rule_id']} {m['note']}")
-    if r["notes"]:
-        out.append("메모:")
-        for n in r["notes"]:
-            out.append(f"  {n}")
+    if r.get("customer_hold_requested"):
+        out.append("고객 요청: 작업 보류(대기)")
+    if r.get("notes_count"):
+        out.append(f"메모: 인쇄 사양 밖의 고객 요청 {r['notes_count']}건")
     out.append(f"검산 엔진 {r['engine_version']}")
     return "\n".join(out)

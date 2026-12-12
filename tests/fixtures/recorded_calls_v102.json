@@ -1,0 +1,856 @@
+[
+ {
+  "run": "run_nodate_v102/S1_명함_금박_보류_r0.jsonl",
+  "item": "명함",
+  "conversation": "고객: 안녕하세요 명함 주문하려고요\n고객: PET 실버 명함 86x54 200장 양면이고 로고에 금박 넣어주세요. 12월 30일까지 받을 수 있을까요?",
+  "reading": "{\"fields\": [{\"field\": \"용지\", \"value\": \"PET 실버\", \"quote\": \"PET 실버 명함\"}, {\"field\": \"규격\", \"value\": \"86×54\", \"quote\": \"86x54\"}, {\"field\": \"수량\", \"value\": 200, \"quote\": \"200장\"}, {\"field\": \"인쇄면\", \"value\": \"양면\", \"quote\": \"양면이고\"}, {\"field\": \"후가공\", \"value\": \"박\", \"quote\": \"로고에 금박 넣어주세요\"}, {\"field\": \"납기\", \"value\": \"2026-12-30\", \"quote\": \"12월 30일까지 받을 수 있을까요\"}], \"excluded\": [], \"customer_hold\": [], \"notes\": [\"납기 가능 여부 문의\"]}",
+  "received_at": "2026-12-11",
+  "status_code": "HOLD",
+  "rules": [
+   "CD-H01"
+  ],
+  "codes": []
+ },
+ {
+  "run": "run_nodate_v102/S1_명함_금박_보류_r1.jsonl",
+  "item": "명함",
+  "conversation": "고객: 안녕하세요 명함 주문하려고요\n고객: PET 실버 명함 86x54 200장 양면이고 로고에 금박 넣어주세요. 12월 30일까지 받을 수 있을까요?",
+  "reading": "{\"fields\": [{\"field\": \"용지\", \"value\": \"PET 실버\", \"quote\": \"PET 실버\"}, {\"field\": \"규격\", \"value\": \"86×54\", \"quote\": \"86x54\"}, {\"field\": \"수량\", \"value\": 200, \"quote\": \"200장\"}, {\"field\": \"인쇄면\", \"value\": \"양면\", \"quote\": \"양면\"}, {\"field\": \"후가공\", \"value\": \"박\", \"quote\": \"로고에 금박 넣어주세요\"}, {\"field\": \"납기\", \"value\": \"2026-12-30\", \"quote\": \"12월 30일까지\"}], \"excluded\": [], \"customer_hold\": [], \"notes\": []}",
+  "received_at": "2026-12-11",
+  "status_code": "HOLD",
+  "rules": [
+   "CD-H01"
+  ],
+  "codes": []
+ },
+ {
+  "run": "run_nodate_v102/S1_명함_금박_보류_r2.jsonl",
+  "item": "명함",
+  "conversation": "고객: 안녕하세요 명함 주문하려고요\n고객: PET 실버 명함 86x54 200장 양면이고 로고에 금박 넣어주세요. 12월 30일까지 받을 수 있을까요?",
+  "reading": "{\"fields\": [{\"field\": \"용지\", \"value\": \"PET 실버\", \"quote\": \"PET 실버\"}, {\"field\": \"규격\", \"value\": \"86×54\", \"quote\": \"86x54\"}, {\"field\": \"수량\", \"value\": 200, \"quote\": \"200장\"}, {\"field\": \"인쇄면\", \"value\": \"양면\", \"quote\": \"양면\"}, {\"field\": \"후가공\", \"value\": \"박\", \"quote\": \"로고에 금박 넣어주세요\"}, {\"field\": \"납기\", \"value\": \"2026-12-30\", \"quote\": \"12월 30일까지\"}], \"excluded\": [], \"customer_hold\": [], \"notes\": []}",
+  "received_at": "2026-12-11",
+  "status_code": "HOLD",
+  "rules": [
+   "CD-H01"
+  ],
+  "codes": []
+ },
+ {
+  "run": "run_nodate_v102/S2_명함_금박_해제_r0.jsonl",
+  "item": "명함",
+  "conversation": "고객: 안녕하세요 명함 주문하려고요\n고객: PET 실버 명함 86x54 200장 양면이고 로고에 금박 넣어주세요. 12월 30일까지 받을 수 있을까요?\n가게: 선택하신 PET 용지에는 박 가공을 넣을 수 없습니다. 어떻게 진행할까요?\n고객: 아 그럼 금박은 빼주시고 나머지는 그대로 해주세요",
+  "reading": "{\"fields\": [{\"field\": \"용지\", \"value\": \"PET 실버\", \"quote\": \"PET 실버 명함\"}, {\"field\": \"규격\", \"value\": \"86×54\", \"quote\": \"86x54\"}, {\"field\": \"수량\", \"value\": 200, \"quote\": \"200장\"}, {\"field\": \"인쇄면\", \"value\": \"양면\", \"quote\": \"양면이고\"}, {\"field\": \"납기\", \"value\": \"2026-12-30\", \"quote\": \"12월 30일까지 받을 수 있을까요?\"}], \"excluded\": [{\"field\": \"후가공\", \"value\": \"박\", \"quote\": \"금박은 빼주시고 나머지는 그대로 해주세요\"}], \"customer_hold\": [], \"notes\": []}",
+  "received_at": "2026-12-11",
+  "status_code": "PASS",
+  "rules": [],
+  "codes": []
+ },
+ {
+  "run": "run_nodate_v102/S2_명함_금박_해제_r1.jsonl",
+  "item": "명함",
+  "conversation": "고객: 안녕하세요 명함 주문하려고요\n고객: PET 실버 명함 86x54 200장 양면이고 로고에 금박 넣어주세요. 12월 30일까지 받을 수 있을까요?\n가게: 선택하신 PET 용지에는 박 가공을 넣을 수 없습니다. 어떻게 진행할까요?\n고객: 아 그럼 금박은 빼주시고 나머지는 그대로 해주세요",
+  "reading": "{\"fields\": [{\"field\": \"용지\", \"value\": \"PET 실버\", \"quote\": \"PET 실버 명함\"}, {\"field\": \"규격\", \"value\": \"86×54\", \"quote\": \"86x54\"}, {\"field\": \"수량\", \"value\": 200, \"quote\": \"200장\"}, {\"field\": \"인쇄면\", \"value\": \"양면\", \"quote\": \"양면이고\"}, {\"field\": \"납기\", \"value\": \"2026-12-30\", \"quote\": \"12월 30일까지 받을 수 있을까요?\"}], \"excluded\": [{\"field\": \"후가공\", \"value\": \"박\", \"quote\": \"아 그럼 금박은 빼주시고 나머지는 그대로 해주세요\"}], \"customer_hold\": [], \"notes\": []}",
+  "received_at": "2026-12-11",
+  "status_code": "PASS",
+  "rules": [],
+  "codes": []
+ },
+ {
+  "run": "run_nodate_v102/S2_명함_금박_해제_r2.jsonl",
+  "item": "명함",
+  "conversation": "고객: 안녕하세요 명함 주문하려고요\n고객: PET 실버 명함 86x54 200장 양면이고 로고에 금박 넣어주세요. 12월 30일까지 받을 수 있을까요?\n가게: 선택하신 PET 용지에는 박 가공을 넣을 수 없습니다. 어떻게 진행할까요?\n고객: 아 그럼 금박은 빼주시고 나머지는 그대로 해주세요",
+  "reading": "{\"fields\": [{\"field\": \"용지\", \"value\": \"PET 실버\", \"quote\": \"PET 실버 명함\"}, {\"field\": \"규격\", \"value\": \"86×54\", \"quote\": \"86x54\"}, {\"field\": \"수량\", \"value\": 200, \"quote\": \"200장\"}, {\"field\": \"인쇄면\", \"value\": \"양면\", \"quote\": \"양면\"}, {\"field\": \"납기\", \"value\": \"2026-12-30\", \"quote\": \"12월 30일까지 받을 수 있을까요?\"}], \"excluded\": [{\"field\": \"후가공\", \"value\": \"박\", \"quote\": \"금박은 빼주시고 나머지는 그대로 해주세요\"}], \"customer_hold\": [], \"notes\": []}",
+  "received_at": "2026-12-11",
+  "status_code": "PASS",
+  "rules": [],
+  "codes": []
+ },
+ {
+  "run": "run_nodate_v102/S3_리플렛_오시뺌_보류_r0.jsonl",
+  "item": "리플렛",
+  "conversation": "고객: 리플렛 A4 3단 접지로 1000부요. 아트지 200g 양면 칼라로 해주시고 12월 29일까지 부탁드려요\n고객: 접는 선 눌린 자국은 싫어서 오시는 빼주세요",
+  "reading": "{\"fields\": [{\"field\": \"규격\", \"value\": \"A4\", \"quote\": \"리플렛 A4 3단 접지로\"}, {\"field\": \"접지\", \"value\": \"3단\", \"quote\": \"3단 접지로\"}, {\"field\": \"수량\", \"value\": 1000, \"quote\": \"1000부요\"}, {\"field\": \"용지\", \"value\": \"아트지\", \"quote\": \"아트지 200g\"}, {\"field\": \"평량\", \"value\": 200, \"quote\": \"아트지 200g\"}, {\"field\": \"인쇄면\", \"value\": \"양면\", \"quote\": \"양면 칼라로\"}, {\"field\": \"납기\", \"value\": \"2026-12-29\", \"quote\": \"12월 29일까지 부탁드려요\"}, {\"field\": \"오시\", \"value\": false, \"quote\": \"오시는 빼주세요\"}], \"excluded\": [{\"field\": \"오시\", \"value\": true, \"quote\": \"접는 선 눌린 자국은 싫어서 오시는 빼주세요\"}], \"customer_hold\": [], \"notes\": []}",
+  "received_at": "2026-12-11",
+  "status_code": "HOLD",
+  "rules": [
+   "LF-H01"
+  ],
+  "codes": []
+ },
+ {
+  "run": "run_nodate_v102/S3_리플렛_오시뺌_보류_r1.jsonl",
+  "item": "리플렛",
+  "conversation": "고객: 리플렛 A4 3단 접지로 1000부요. 아트지 200g 양면 칼라로 해주시고 12월 29일까지 부탁드려요\n고객: 접는 선 눌린 자국은 싫어서 오시는 빼주세요",
+  "reading": "{\"fields\": [{\"field\": \"규격\", \"value\": \"A4\", \"quote\": \"리플렛 A4 3단 접지로\"}, {\"field\": \"접지\", \"value\": \"3단\", \"quote\": \"3단 접지로\"}, {\"field\": \"수량\", \"value\": 1000, \"quote\": \"1000부요\"}, {\"field\": \"용지\", \"value\": \"아트지\", \"quote\": \"아트지 200g\"}, {\"field\": \"평량\", \"value\": 200, \"quote\": \"아트지 200g\"}, {\"field\": \"인쇄면\", \"value\": \"양면\", \"quote\": \"양면 칼라로\"}, {\"field\": \"납기\", \"value\": \"2026-12-29\", \"quote\": \"12월 29일까지 부탁드려요\"}, {\"field\": \"오시\", \"value\": false, \"quote\": \"오시는 빼주세요\"}], \"excluded\": [{\"field\": \"오시\", \"value\": \"true\", \"quote\": \"접는 선 눌린 자국은 싫어서 오시는 빼주세요\"}], \"customer_hold\": [], \"notes\": []}",
+  "received_at": "2026-12-11",
+  "status_code": "HOLD",
+  "rules": [
+   "LF-H01"
+  ],
+  "codes": []
+ },
+ {
+  "run": "run_nodate_v102/S3_리플렛_오시뺌_보류_r2.jsonl",
+  "item": "리플렛",
+  "conversation": "고객: 리플렛 A4 3단 접지로 1000부요. 아트지 200g 양면 칼라로 해주시고 12월 29일까지 부탁드려요\n고객: 접는 선 눌린 자국은 싫어서 오시는 빼주세요",
+  "reading": "{\"fields\": [{\"field\": \"규격\", \"value\": \"A4\", \"quote\": \"리플렛 A4\"}, {\"field\": \"접지\", \"value\": \"3단\", \"quote\": \"3단 접지로\"}, {\"field\": \"수량\", \"value\": 1000, \"quote\": \"1000부요\"}, {\"field\": \"용지\", \"value\": \"아트지\", \"quote\": \"아트지 200g\"}, {\"field\": \"평량\", \"value\": 200, \"quote\": \"아트지 200g\"}, {\"field\": \"인쇄면\", \"value\": \"양면\", \"quote\": \"양면 칼라로\"}, {\"field\": \"납기\", \"value\": \"2026-12-29\", \"quote\": \"12월 29일까지 부탁드려요\"}, {\"field\": \"오시\", \"value\": false, \"quote\": \"오시는 빼주세요\"}], \"excluded\": [{\"field\": \"오시\", \"value\": true, \"quote\": \"접는 선 눌린 자국은 싫어서 오시는 빼주세요\"}], \"customer_hold\": [], \"notes\": []}",
+  "received_at": "2026-12-11",
+  "status_code": "HOLD",
+  "rules": [
+   "LF-H01"
+  ],
+  "codes": []
+ },
+ {
+  "run": "run_nodate_v102/S4_현수막_통풍_큐방_보류_r0.jsonl",
+  "item": "현수막",
+  "conversation": "고객: 통풍 현수막 5미터에 90센티 두 개요. 유리창에 붙일 거라 큐방으로 달아주세요. 12월 28일까지요",
+  "reading": "{\"fields\": [{\"field\": \"소재\", \"value\": \"메쉬\", \"quote\": \"통풍 현수막\"}, {\"field\": \"규격\", \"value\": \"500x90cm\", \"quote\": \"5미터에 90센티\"}, {\"field\": \"수량\", \"value\": 2, \"quote\": \"두 개요\"}, {\"field\": \"마감\", \"value\": \"큐방\", \"quote\": \"큐방으로 달아주세요\"}, {\"field\": \"납기\", \"value\": \"2026-12-28\", \"quote\": \"12월 28일까지요\"}], \"excluded\": [], \"customer_hold\": [], \"notes\": [\"유리창에 부착 용도\"]}",
+  "received_at": "2026-12-11",
+  "status_code": "HOLD",
+  "rules": [
+   "BN-H01"
+  ],
+  "codes": []
+ },
+ {
+  "run": "run_nodate_v102/S4_현수막_통풍_큐방_보류_r1.jsonl",
+  "item": "현수막",
+  "conversation": "고객: 통풍 현수막 5미터에 90센티 두 개요. 유리창에 붙일 거라 큐방으로 달아주세요. 12월 28일까지요",
+  "reading": "{\"fields\": [{\"field\": \"소재\", \"value\": \"메쉬\", \"quote\": \"통풍 현수막\"}, {\"field\": \"규격\", \"value\": \"500x90cm\", \"quote\": \"5미터에 90센티\"}, {\"field\": \"수량\", \"value\": 2, \"quote\": \"두 개요\"}, {\"field\": \"마감\", \"value\": \"큐방\", \"quote\": \"큐방으로 달아주세요\"}, {\"field\": \"납기\", \"value\": \"2026-12-28\", \"quote\": \"12월 28일까지요\"}], \"excluded\": [], \"customer_hold\": [], \"notes\": [\"유리창 부착용\"]}",
+  "received_at": "2026-12-11",
+  "status_code": "HOLD",
+  "rules": [
+   "BN-H01"
+  ],
+  "codes": []
+ },
+ {
+  "run": "run_nodate_v102/S4_현수막_통풍_큐방_보류_r2.jsonl",
+  "item": "현수막",
+  "conversation": "고객: 통풍 현수막 5미터에 90센티 두 개요. 유리창에 붙일 거라 큐방으로 달아주세요. 12월 28일까지요",
+  "reading": "{\"fields\": [{\"field\": \"소재\", \"value\": \"메쉬\", \"quote\": \"통풍 현수막\"}, {\"field\": \"규격\", \"value\": \"500x90cm\", \"quote\": \"5미터에 90센티\"}, {\"field\": \"수량\", \"value\": 2, \"quote\": \"두 개요\"}, {\"field\": \"마감\", \"value\": \"큐방\", \"quote\": \"큐방으로 달아주세요\"}, {\"field\": \"납기\", \"value\": \"2026-12-28\", \"quote\": \"12월 28일까지요\"}], \"excluded\": [], \"customer_hold\": [], \"notes\": [\"유리창 부착용\"]}",
+  "received_at": "2026-12-11",
+  "status_code": "HOLD",
+  "rules": [
+   "BN-H01"
+  ],
+  "codes": []
+ },
+ {
+  "run": "run_nodate_v102/S5_현수막_정상_r0.jsonl",
+  "item": "현수막",
+  "conversation": "고객: 일반 현수막천으로 가로 3미터 세로 90센티 하나 해주세요. 네 귀퉁이에 아일렛 박아주시고 12월 27일까지 받을게요",
+  "reading": "{\"fields\": [{\"field\": \"소재\", \"value\": \"일반 현수막천\", \"quote\": \"일반 현수막천으로\"}, {\"field\": \"규격\", \"value\": \"300x90cm\", \"quote\": \"가로 3미터 세로 90센티\"}, {\"field\": \"수량\", \"value\": 1, \"quote\": \"90센티 하나 해주세요\"}, {\"field\": \"마감\", \"value\": \"아일렛\", \"quote\": \"네 귀퉁이에 아일렛 박아주시고\"}, {\"field\": \"타공수\", \"value\": 4, \"quote\": \"네 귀퉁이에 아일렛\"}, {\"field\": \"타공위치지정\", \"value\": true, \"quote\": \"네 귀퉁이에 아일렛\"}, {\"field\": \"납기\", \"value\": \"2026-12-27\", \"quote\": \"12월 27일까지 받을게요\"}], \"excluded\": [], \"customer_hold\": [], \"notes\": []}",
+  "received_at": "2026-12-11",
+  "status_code": "PASS",
+  "rules": [],
+  "codes": []
+ },
+ {
+  "run": "run_nodate_v102/S5_현수막_정상_r1.jsonl",
+  "item": "현수막",
+  "conversation": "고객: 일반 현수막천으로 가로 3미터 세로 90센티 하나 해주세요. 네 귀퉁이에 아일렛 박아주시고 12월 27일까지 받을게요",
+  "reading": "{\"fields\": [{\"field\": \"소재\", \"value\": \"일반 현수막천\", \"quote\": \"일반 현수막천으로\"}, {\"field\": \"규격\", \"value\": \"300x90cm\", \"quote\": \"가로 3미터 세로 90센티\"}, {\"field\": \"수량\", \"value\": 1, \"quote\": \"하나 해주세요\"}, {\"field\": \"마감\", \"value\": \"아일렛\", \"quote\": \"네 귀퉁이에 아일렛 박아주시고\"}, {\"field\": \"타공수\", \"value\": 4, \"quote\": \"네 귀퉁이에 아일렛\"}, {\"field\": \"타공위치지정\", \"value\": true, \"quote\": \"네 귀퉁이에 아일렛 박아주시고\"}, {\"field\": \"납기\", \"value\": \"2026-12-27\", \"quote\": \"12월 27일까지 받을게요\"}], \"excluded\": [], \"customer_hold\": [], \"notes\": []}",
+  "received_at": "2026-12-11",
+  "status_code": "PASS",
+  "rules": [],
+  "codes": []
+ },
+ {
+  "run": "run_nodate_v102/S5_현수막_정상_r2.jsonl",
+  "item": "현수막",
+  "conversation": "고객: 일반 현수막천으로 가로 3미터 세로 90센티 하나 해주세요. 네 귀퉁이에 아일렛 박아주시고 12월 27일까지 받을게요",
+  "reading": "{\"fields\": [{\"field\": \"소재\", \"value\": \"일반 현수막천\", \"quote\": \"일반 현수막천으로\"}, {\"field\": \"규격\", \"value\": \"300x90cm\", \"quote\": \"가로 3미터 세로 90센티\"}, {\"field\": \"수량\", \"value\": 1, \"quote\": \"하나 해주세요\"}, {\"field\": \"마감\", \"value\": \"아일렛\", \"quote\": \"네 귀퉁이에 아일렛 박아주시고\"}, {\"field\": \"타공수\", \"value\": 4, \"quote\": \"네 귀퉁이에 아일렛 박아주시고\"}, {\"field\": \"타공위치지정\", \"value\": true, \"quote\": \"네 귀퉁이에 아일렛 박아주시고\"}, {\"field\": \"납기\", \"value\": \"2026-12-27\", \"quote\": \"12월 27일까지 받을게요\"}], \"excluded\": [], \"customer_hold\": [], \"notes\": []}",
+  "received_at": "2026-12-11",
+  "status_code": "PASS",
+  "rules": [],
+  "codes": []
+ },
+ {
+  "run": "run_nodate_v102/S6_명함_납기빠짐_확인_r0.jsonl",
+  "item": "명함",
+  "conversation": "고객: 스노우지 명함 90x50 양면으로 500장이요. 디자인 파일은 메일로 보낼게요",
+  "reading": "{\"fields\": [{\"field\": \"용지\", \"value\": \"스노우지\", \"quote\": \"스노우지\"}, {\"field\": \"규격\", \"value\": \"90×50\", \"quote\": \"90x50\"}, {\"field\": \"인쇄면\", \"value\": \"양면\", \"quote\": \"양면\"}, {\"field\": \"수량\", \"value\": 500, \"quote\": \"500장\"}], \"excluded\": [], \"customer_hold\": [], \"notes\": [\"디자인 파일 메일로 따로 보냄\"]}",
+  "received_at": "2026-12-11",
+  "status_code": "ASK",
+  "rules": [],
+  "codes": [
+   "field.missing"
+  ]
+ },
+ {
+  "run": "run_nodate_v102/S6_명함_납기빠짐_확인_r1.jsonl",
+  "item": "명함",
+  "conversation": "고객: 스노우지 명함 90x50 양면으로 500장이요. 디자인 파일은 메일로 보낼게요",
+  "reading": "{\"fields\": [{\"field\": \"용지\", \"value\": \"스노우지\", \"quote\": \"스노우지\"}, {\"field\": \"규격\", \"value\": \"90×50\", \"quote\": \"90x50\"}, {\"field\": \"인쇄면\", \"value\": \"양면\", \"quote\": \"양면으로\"}, {\"field\": \"수량\", \"value\": 500, \"quote\": \"500장\"}], \"excluded\": [], \"customer_hold\": [], \"notes\": [\"디자인 파일 메일로 보냄\"]}",
+  "received_at": "2026-12-11",
+  "status_code": "ASK",
+  "rules": [],
+  "codes": [
+   "field.missing"
+  ]
+ },
+ {
+  "run": "run_nodate_v102/S6_명함_납기빠짐_확인_r2.jsonl",
+  "item": "명함",
+  "conversation": "고객: 스노우지 명함 90x50 양면으로 500장이요. 디자인 파일은 메일로 보낼게요",
+  "reading": "{\"fields\": [{\"field\": \"용지\", \"value\": \"스노우지\", \"quote\": \"스노우지\"}, {\"field\": \"규격\", \"value\": \"90×50\", \"quote\": \"90x50\"}, {\"field\": \"인쇄면\", \"value\": \"양면\", \"quote\": \"양면\"}, {\"field\": \"수량\", \"value\": 500, \"quote\": \"500장\"}], \"excluded\": [], \"customer_hold\": [], \"notes\": [\"디자인 파일 메일로 보냄\"]}",
+  "received_at": "2026-12-11",
+  "status_code": "ASK",
+  "rules": [],
+  "codes": [
+   "field.missing"
+  ]
+ },
+ {
+  "run": "run_nodate_v102/S7_리플렛_오시뺌_해제_r0.jsonl",
+  "item": "리플렛",
+  "conversation": "고객: 리플렛 A4 3단 접지로 1000부요. 아트지 200g 양면 칼라로 해주시고 12월 29일까지 부탁드려요\n고객: 접는 선 눌린 자국은 싫어서 오시는 빼주세요\n가게: 200g 종이를 오시 없이 접으면 접힌 자리가 터질 수 있어 오시를 꼭 넣어야 합니다. 넣어도 될까요?\n고객: 아 그렇군요 그럼 오시 넣어서 해주세요",
+  "reading": "{\"fields\": [{\"field\": \"규격\", \"value\": \"A4\", \"quote\": \"리플렛 A4\"}, {\"field\": \"접지\", \"value\": \"3단\", \"quote\": \"3단 접지로\"}, {\"field\": \"수량\", \"value\": 1000, \"quote\": \"1000부요\"}, {\"field\": \"용지\", \"value\": \"아트지\", \"quote\": \"아트지 200g\"}, {\"field\": \"평량\", \"value\": 200, \"quote\": \"아트지 200g\"}, {\"field\": \"인쇄면\", \"value\": \"양면\", \"quote\": \"양면 칼라로\"}, {\"field\": \"납기\", \"value\": \"2026-12-29\", \"quote\": \"12월 29일까지\"}, {\"field\": \"오시\", \"value\": true, \"quote\": \"그럼 오시 넣어서 해주세요\", \"store_quote\": \"오시를 꼭 넣어야 합니다. 넣어도 될까요?\"}], \"excluded\": [{\"field\": \"오시\", \"value\": false, \"quote\": \"그럼 오시 넣어서 해주세요\"}], \"customer_hold\": [], \"notes\": [\"칼라 인쇄\"]}",
+  "received_at": "2026-12-11",
+  "status_code": "PASS",
+  "rules": [],
+  "codes": []
+ },
+ {
+  "run": "run_nodate_v102/S7_리플렛_오시뺌_해제_r1.jsonl",
+  "item": "리플렛",
+  "conversation": "고객: 리플렛 A4 3단 접지로 1000부요. 아트지 200g 양면 칼라로 해주시고 12월 29일까지 부탁드려요\n고객: 접는 선 눌린 자국은 싫어서 오시는 빼주세요\n가게: 200g 종이를 오시 없이 접으면 접힌 자리가 터질 수 있어 오시를 꼭 넣어야 합니다. 넣어도 될까요?\n고객: 아 그렇군요 그럼 오시 넣어서 해주세요",
+  "reading": "{\"fields\": [{\"field\": \"규격\", \"value\": \"A4\", \"quote\": \"리플렛 A4 3단 접지로\"}, {\"field\": \"접지\", \"value\": \"3단\", \"quote\": \"A4 3단 접지로\"}, {\"field\": \"수량\", \"value\": 1000, \"quote\": \"1000부요\"}, {\"field\": \"용지\", \"value\": \"아트지\", \"quote\": \"아트지 200g\"}, {\"field\": \"평량\", \"value\": 200, \"quote\": \"아트지 200g\"}, {\"field\": \"인쇄면\", \"value\": \"양면\", \"quote\": \"양면 칼라로\"}, {\"field\": \"납기\", \"value\": \"2026-12-29\", \"quote\": \"12월 29일까지 부탁드려요\"}, {\"field\": \"오시\", \"value\": true, \"quote\": \"오시 넣어서 해주세요\", \"store_quote\": \"오시를 꼭 넣어야 합니다\"}], \"excluded\": [], \"customer_hold\": [], \"notes\": []}",
+  "received_at": "2026-12-11",
+  "status_code": "PASS",
+  "rules": [],
+  "codes": []
+ },
+ {
+  "run": "run_nodate_v102/S7_리플렛_오시뺌_해제_r2.jsonl",
+  "item": "리플렛",
+  "conversation": "고객: 리플렛 A4 3단 접지로 1000부요. 아트지 200g 양면 칼라로 해주시고 12월 29일까지 부탁드려요\n고객: 접는 선 눌린 자국은 싫어서 오시는 빼주세요\n가게: 200g 종이를 오시 없이 접으면 접힌 자리가 터질 수 있어 오시를 꼭 넣어야 합니다. 넣어도 될까요?\n고객: 아 그렇군요 그럼 오시 넣어서 해주세요",
+  "reading": "{\"fields\": [{\"field\": \"규격\", \"value\": \"A4\", \"quote\": \"리플렛 A4 3단 접지로\"}, {\"field\": \"접지\", \"value\": \"3단\", \"quote\": \"3단 접지로\"}, {\"field\": \"수량\", \"value\": 1000, \"quote\": \"1000부요\"}, {\"field\": \"용지\", \"value\": \"아트지\", \"quote\": \"아트지 200g\"}, {\"field\": \"평량\", \"value\": 200, \"quote\": \"아트지 200g\"}, {\"field\": \"인쇄면\", \"value\": \"양면\", \"quote\": \"양면 칼라로\"}, {\"field\": \"납기\", \"value\": \"2026-12-29\", \"quote\": \"12월 29일까지 부탁드려요\"}, {\"field\": \"오시\", \"value\": true, \"quote\": \"오시 넣어서 해주세요\", \"store_quote\": \"오시를 꼭 넣어야 합니다\"}], \"excluded\": [], \"customer_hold\": [], \"notes\": []}",
+  "received_at": "2026-12-11",
+  "status_code": "PASS",
+  "rules": [],
+  "codes": []
+ },
+ {
+  "run": "run_s7_v102/S7_리플렛_오시뺌_해제@2026-12-12_r0.jsonl",
+  "item": "리플렛",
+  "conversation": "고객: 리플렛 A4 3단 접지로 1000부요. 아트지 200g 양면 칼라로 해주시고 12월 29일까지 부탁드려요\n고객: 접는 선 눌린 자국은 싫어서 오시는 빼주세요\n가게: 200g 종이를 오시 없이 접으면 접힌 자리가 터질 수 있어 오시를 꼭 넣어야 합니다. 넣어도 될까요?\n고객: 아 그렇군요 그럼 오시 넣어서 해주세요",
+  "reading": "{\"fields\": [{\"field\": \"규격\", \"value\": \"A4\", \"quote\": \"리플렛 A4 3단 접지로\"}, {\"field\": \"접지\", \"value\": \"3단\", \"quote\": \"A4 3단 접지로\"}, {\"field\": \"수량\", \"value\": 1000, \"quote\": \"1000부요\"}, {\"field\": \"용지\", \"value\": \"아트지\", \"quote\": \"아트지 200g\"}, {\"field\": \"평량\", \"value\": 200, \"quote\": \"아트지 200g\"}, {\"field\": \"인쇄면\", \"value\": \"양면\", \"quote\": \"양면 칼라로\"}, {\"field\": \"납기\", \"value\": \"2026-12-29\", \"quote\": \"12월 29일까지 부탁드려요\"}, {\"field\": \"오시\", \"value\": true, \"quote\": \"오시 넣어서 해주세요\", \"store_quote\": \"오시를 꼭 넣어야 합니다. 넣어도 될까요?\"}], \"excluded\": [], \"customer_hold\": [], \"notes\": []}",
+  "received_at": "2026-12-12",
+  "status_code": "PASS",
+  "rules": [],
+  "codes": []
+ },
+ {
+  "run": "run_s7_v102/S7_리플렛_오시뺌_해제@2026-12-12_r1.jsonl",
+  "item": "리플렛",
+  "conversation": "고객: 리플렛 A4 3단 접지로 1000부요. 아트지 200g 양면 칼라로 해주시고 12월 29일까지 부탁드려요\n고객: 접는 선 눌린 자국은 싫어서 오시는 빼주세요\n가게: 200g 종이를 오시 없이 접으면 접힌 자리가 터질 수 있어 오시를 꼭 넣어야 합니다. 넣어도 될까요?\n고객: 아 그렇군요 그럼 오시 넣어서 해주세요",
+  "reading": "{\"fields\": [{\"field\": \"규격\", \"value\": \"A4\", \"quote\": \"리플렛 A4 3단 접지로\"}, {\"field\": \"접지\", \"value\": \"3단\", \"quote\": \"3단 접지로\"}, {\"field\": \"수량\", \"value\": 1000, \"quote\": \"1000부요\"}, {\"field\": \"용지\", \"value\": \"아트지\", \"quote\": \"아트지 200g\"}, {\"field\": \"평량\", \"value\": 200, \"quote\": \"아트지 200g\"}, {\"field\": \"인쇄면\", \"value\": \"양면\", \"quote\": \"양면 칼라로\"}, {\"field\": \"납기\", \"value\": \"2026-12-29\", \"quote\": \"12월 29일까지 부탁드려요\"}, {\"field\": \"오시\", \"value\": true, \"quote\": \"그럼 오시 넣어서 해주세요\", \"store_quote\": \"오시를 꼭 넣어야 합니다\"}], \"excluded\": [], \"customer_hold\": [], \"notes\": []}",
+  "received_at": "2026-12-12",
+  "status_code": "PASS",
+  "rules": [],
+  "codes": []
+ },
+ {
+  "run": "run_s7_v102/S7_리플렛_오시뺌_해제@2026-12-12_r2.jsonl",
+  "item": "리플렛",
+  "conversation": "고객: 리플렛 A4 3단 접지로 1000부요. 아트지 200g 양면 칼라로 해주시고 12월 29일까지 부탁드려요\n고객: 접는 선 눌린 자국은 싫어서 오시는 빼주세요\n가게: 200g 종이를 오시 없이 접으면 접힌 자리가 터질 수 있어 오시를 꼭 넣어야 합니다. 넣어도 될까요?\n고객: 아 그렇군요 그럼 오시 넣어서 해주세요",
+  "reading": "{\"fields\":[{\"field\":\"규격\",\"value\":\"A4\",\"quote\":\"리플렛 A4 3단 접지로\"},{\"field\":\"접지\",\"value\":\"3단\",\"quote\":\"3단 접지로\"},{\"field\":\"수량\",\"value\":1000,\"quote\":\"1000부요\"},{\"field\":\"용지\",\"value\":\"아트지\",\"quote\":\"아트지 200g\"},{\"field\":\"평량\",\"value\":200,\"quote\":\"아트지 200g\"},{\"field\":\"인쇄면\",\"value\":\"양면\",\"quote\":\"양면 칼라로\"},{\"field\":\"납기\",\"value\":\"2026-12-29\",\"quote\":\"12월 29일까지 부탁드려요\"},{\"field\":\"오시\",\"value\":true,\"quote\":\"오시 넣어서 해주세요\",\"store_quote\":\"오시를 꼭 넣어야 합니다\"}],\"excluded\":[],\"customer_hold\":[],\"notes\":[]}",
+  "received_at": "2026-12-12",
+  "status_code": "PASS",
+  "rules": [],
+  "codes": []
+ },
+ {
+  "run": "run_s7_v102/S7_리플렛_오시뺌_해제@2026-12-21_r0.jsonl",
+  "item": "리플렛",
+  "conversation": "고객: 리플렛 A4 3단 접지로 1000부요. 아트지 200g 양면 칼라로 해주시고 12월 29일까지 부탁드려요\n고객: 접는 선 눌린 자국은 싫어서 오시는 빼주세요\n가게: 200g 종이를 오시 없이 접으면 접힌 자리가 터질 수 있어 오시를 꼭 넣어야 합니다. 넣어도 될까요?\n고객: 아 그렇군요 그럼 오시 넣어서 해주세요",
+  "reading": "{\"fields\": [{\"field\": \"규격\", \"value\": \"A4\", \"quote\": \"리플렛 A4 3단 접지로\"}, {\"field\": \"접지\", \"value\": \"3단\", \"quote\": \"A4 3단 접지로\"}, {\"field\": \"수량\", \"value\": 1000, \"quote\": \"1000부요\"}, {\"field\": \"용지\", \"value\": \"아트지\", \"quote\": \"아트지 200g\"}, {\"field\": \"평량\", \"value\": 200, \"quote\": \"아트지 200g\"}, {\"field\": \"인쇄면\", \"value\": \"양면\", \"quote\": \"양면 칼라로 해주시고\"}, {\"field\": \"납기\", \"value\": \"2026-12-29\", \"quote\": \"12월 29일까지 부탁드려요\"}, {\"field\": \"오시\", \"value\": true, \"quote\": \"오시 넣어서 해주세요\", \"store_quote\": \"오시를 꼭 넣어야 합니다. 넣어도 될까요?\"}], \"excluded\": [], \"customer_hold\": [], \"notes\": []}",
+  "received_at": "2026-12-21",
+  "status_code": "PASS",
+  "rules": [],
+  "codes": []
+ },
+ {
+  "run": "run_s7_v102/S7_리플렛_오시뺌_해제@2026-12-21_r1.jsonl",
+  "item": "리플렛",
+  "conversation": "고객: 리플렛 A4 3단 접지로 1000부요. 아트지 200g 양면 칼라로 해주시고 12월 29일까지 부탁드려요\n고객: 접는 선 눌린 자국은 싫어서 오시는 빼주세요\n가게: 200g 종이를 오시 없이 접으면 접힌 자리가 터질 수 있어 오시를 꼭 넣어야 합니다. 넣어도 될까요?\n고객: 아 그렇군요 그럼 오시 넣어서 해주세요",
+  "reading": "{\"fields\": [{\"field\": \"규격\", \"value\": \"A4\", \"quote\": \"리플렛 A4 3단 접지로\"}, {\"field\": \"접지\", \"value\": \"3단\", \"quote\": \"3단 접지로\"}, {\"field\": \"수량\", \"value\": 1000, \"quote\": \"1000부요\"}, {\"field\": \"용지\", \"value\": \"아트지\", \"quote\": \"아트지 200g\"}, {\"field\": \"평량\", \"value\": 200, \"quote\": \"아트지 200g\"}, {\"field\": \"인쇄면\", \"value\": \"양면\", \"quote\": \"양면 칼라로 해주시고\"}, {\"field\": \"납기\", \"value\": \"2026-12-29\", \"quote\": \"12월 29일까지 부탁드려요\"}, {\"field\": \"오시\", \"value\": true, \"quote\": \"그럼 오시 넣어서 해주세요\", \"store_quote\": \"오시를 꼭 넣어야 합니다. 넣어도 될까요?\"}], \"excluded\": [{\"field\": \"오시\", \"value\": false, \"quote\": \"오시는 빼주세요\"}], \"customer_hold\": [], \"notes\": [\"칼라 인쇄\"]}",
+  "received_at": "2026-12-21",
+  "status_code": "PASS",
+  "rules": [],
+  "codes": []
+ },
+ {
+  "run": "run_s7_v102/S7_리플렛_오시뺌_해제@2026-12-21_r2.jsonl",
+  "item": "리플렛",
+  "conversation": "고객: 리플렛 A4 3단 접지로 1000부요. 아트지 200g 양면 칼라로 해주시고 12월 29일까지 부탁드려요\n고객: 접는 선 눌린 자국은 싫어서 오시는 빼주세요\n가게: 200g 종이를 오시 없이 접으면 접힌 자리가 터질 수 있어 오시를 꼭 넣어야 합니다. 넣어도 될까요?\n고객: 아 그렇군요 그럼 오시 넣어서 해주세요",
+  "reading": "{\"fields\": [{\"field\": \"규격\", \"value\": \"A4\", \"quote\": \"리플렛 A4 3단 접지로\"}, {\"field\": \"접지\", \"value\": \"3단\", \"quote\": \"A4 3단 접지로\"}, {\"field\": \"수량\", \"value\": 1000, \"quote\": \"1000부요\"}, {\"field\": \"용지\", \"value\": \"아트지\", \"quote\": \"아트지 200g\"}, {\"field\": \"평량\", \"value\": 200, \"quote\": \"아트지 200g\"}, {\"field\": \"인쇄면\", \"value\": \"양면\", \"quote\": \"양면 칼라로 해주시고\"}, {\"field\": \"납기\", \"value\": \"2026-12-29\", \"quote\": \"12월 29일까지 부탁드려요\"}, {\"field\": \"오시\", \"value\": true, \"quote\": \"오시 넣어서 해주세요\", \"store_quote\": \"오시를 꼭 넣어야 합니다. 넣어도 될까요?\"}], \"excluded\": [], \"customer_hold\": [], \"notes\": []}",
+  "received_at": "2026-12-21",
+  "status_code": "PASS",
+  "rules": [],
+  "codes": []
+ },
+ {
+  "run": "run_dates_final/S1_명함_금박_보류@2026-12-12_r0.jsonl",
+  "item": "명함",
+  "conversation": "고객: 안녕하세요 명함 주문하려고요\n고객: PET 실버 명함 86x54 200장 양면이고 로고에 금박 넣어주세요. 12월 30일까지 받을 수 있을까요?",
+  "reading": "{\"fields\": [{\"field\": \"용지\", \"value\": \"PET 실버\", \"quote\": \"PET 실버\"}, {\"field\": \"규격\", \"value\": \"86×54\", \"quote\": \"86x54\"}, {\"field\": \"수량\", \"value\": 200, \"quote\": \"200장\"}, {\"field\": \"인쇄면\", \"value\": \"양면\", \"quote\": \"양면\"}, {\"field\": \"후가공\", \"value\": \"박\", \"quote\": \"로고에 금박 넣어주세요\"}, {\"field\": \"납기\", \"value\": \"2026-12-30\", \"quote\": \"12월 30일까지\"}], \"excluded\": [], \"customer_hold\": [], \"notes\": []}",
+  "received_at": "2026-12-12",
+  "status_code": "HOLD",
+  "rules": [
+   "CD-H01"
+  ],
+  "codes": []
+ },
+ {
+  "run": "run_dates_final/S1_명함_금박_보류@2026-12-12_r1.jsonl",
+  "item": "명함",
+  "conversation": "고객: 안녕하세요 명함 주문하려고요\n고객: PET 실버 명함 86x54 200장 양면이고 로고에 금박 넣어주세요. 12월 30일까지 받을 수 있을까요?",
+  "reading": "{\"fields\": [{\"field\": \"용지\", \"value\": \"PET 실버\", \"quote\": \"PET 실버\"}, {\"field\": \"규격\", \"value\": \"86×54\", \"quote\": \"86x54\"}, {\"field\": \"수량\", \"value\": 200, \"quote\": \"200장\"}, {\"field\": \"인쇄면\", \"value\": \"양면\", \"quote\": \"양면\"}, {\"field\": \"후가공\", \"value\": \"박\", \"quote\": \"로고에 금박 넣어주세요\"}, {\"field\": \"납기\", \"value\": \"2026-12-30\", \"quote\": \"12월 30일까지\"}], \"excluded\": [], \"customer_hold\": [], \"notes\": [\"로고에 금박\", \"납기 가능 여부 문의\"]}",
+  "received_at": "2026-12-12",
+  "status_code": "HOLD",
+  "rules": [
+   "CD-H01"
+  ],
+  "codes": []
+ },
+ {
+  "run": "run_dates_final/S1_명함_금박_보류@2026-12-12_r2.jsonl",
+  "item": "명함",
+  "conversation": "고객: 안녕하세요 명함 주문하려고요\n고객: PET 실버 명함 86x54 200장 양면이고 로고에 금박 넣어주세요. 12월 30일까지 받을 수 있을까요?",
+  "reading": "{\"fields\": [{\"field\": \"용지\", \"value\": \"PET 실버\", \"quote\": \"PET 실버\"}, {\"field\": \"규격\", \"value\": \"86×54\", \"quote\": \"86x54\"}, {\"field\": \"수량\", \"value\": 200, \"quote\": \"200장\"}, {\"field\": \"인쇄면\", \"value\": \"양면\", \"quote\": \"양면\"}, {\"field\": \"후가공\", \"value\": \"박\", \"quote\": \"로고에 금박 넣어주세요\"}, {\"field\": \"납기\", \"value\": \"2026-12-30\", \"quote\": \"12월 30일까지\"}], \"excluded\": [], \"customer_hold\": [], \"notes\": [\"로고에 금박\"]}",
+  "received_at": "2026-12-12",
+  "status_code": "HOLD",
+  "rules": [
+   "CD-H01"
+  ],
+  "codes": []
+ },
+ {
+  "run": "run_dates_final/S1_명함_금박_보류@2026-12-21_r0.jsonl",
+  "item": "명함",
+  "conversation": "고객: 안녕하세요 명함 주문하려고요\n고객: PET 실버 명함 86x54 200장 양면이고 로고에 금박 넣어주세요. 12월 30일까지 받을 수 있을까요?",
+  "reading": "{\"fields\": [{\"field\": \"용지\", \"value\": \"PET 실버\", \"quote\": \"PET 실버\"}, {\"field\": \"규격\", \"value\": \"86×54\", \"quote\": \"86x54\"}, {\"field\": \"수량\", \"value\": 200, \"quote\": \"200장\"}, {\"field\": \"인쇄면\", \"value\": \"양면\", \"quote\": \"양면\"}, {\"field\": \"후가공\", \"value\": \"박\", \"quote\": \"로고에 금박 넣어주세요\"}, {\"field\": \"납기\", \"value\": \"2026-12-30\", \"quote\": \"12월 30일까지\"}], \"excluded\": [], \"customer_hold\": [], \"notes\": [\"납기 가능 여부 문의\"]}",
+  "received_at": "2026-12-21",
+  "status_code": "HOLD",
+  "rules": [
+   "CD-H01"
+  ],
+  "codes": []
+ },
+ {
+  "run": "run_dates_final/S1_명함_금박_보류@2026-12-21_r1.jsonl",
+  "item": "명함",
+  "conversation": "고객: 안녕하세요 명함 주문하려고요\n고객: PET 실버 명함 86x54 200장 양면이고 로고에 금박 넣어주세요. 12월 30일까지 받을 수 있을까요?",
+  "reading": "{\"fields\": [{\"field\": \"용지\", \"value\": \"PET 실버\", \"quote\": \"PET 실버 명함\"}, {\"field\": \"규격\", \"value\": \"86×54\", \"quote\": \"86x54\"}, {\"field\": \"수량\", \"value\": 200, \"quote\": \"200장\"}, {\"field\": \"인쇄면\", \"value\": \"양면\", \"quote\": \"양면\"}, {\"field\": \"후가공\", \"value\": \"박\", \"quote\": \"로고에 금박 넣어주세요\"}, {\"field\": \"납기\", \"value\": \"2026-12-30\", \"quote\": \"12월 30일까지\"}], \"excluded\": [], \"customer_hold\": [], \"notes\": []}",
+  "received_at": "2026-12-21",
+  "status_code": "HOLD",
+  "rules": [
+   "CD-H01"
+  ],
+  "codes": []
+ },
+ {
+  "run": "run_dates_final/S1_명함_금박_보류@2026-12-21_r2.jsonl",
+  "item": "명함",
+  "conversation": "고객: 안녕하세요 명함 주문하려고요\n고객: PET 실버 명함 86x54 200장 양면이고 로고에 금박 넣어주세요. 12월 30일까지 받을 수 있을까요?",
+  "reading": "{\"fields\": [{\"field\": \"용지\", \"value\": \"PET 실버\", \"quote\": \"PET 실버 명함\"}, {\"field\": \"규격\", \"value\": \"86×54\", \"quote\": \"86x54\"}, {\"field\": \"수량\", \"value\": 200, \"quote\": \"200장\"}, {\"field\": \"인쇄면\", \"value\": \"양면\", \"quote\": \"양면이고\"}, {\"field\": \"후가공\", \"value\": \"박\", \"quote\": \"로고에 금박 넣어주세요\"}, {\"field\": \"납기\", \"value\": \"2026-12-30\", \"quote\": \"12월 30일까지\"}], \"excluded\": [], \"customer_hold\": [], \"notes\": []}",
+  "received_at": "2026-12-21",
+  "status_code": "HOLD",
+  "rules": [
+   "CD-H01"
+  ],
+  "codes": []
+ },
+ {
+  "run": "run_dates_final/S2_명함_금박_해제@2026-12-12_r0.jsonl",
+  "item": "명함",
+  "conversation": "고객: 안녕하세요 명함 주문하려고요\n고객: PET 실버 명함 86x54 200장 양면이고 로고에 금박 넣어주세요. 12월 30일까지 받을 수 있을까요?\n가게: 선택하신 PET 용지에는 박 가공을 넣을 수 없습니다. 어떻게 진행할까요?\n고객: 아 그럼 금박은 빼주시고 나머지는 그대로 해주세요",
+  "reading": "{\"fields\": [{\"field\": \"용지\", \"value\": \"PET 실버\", \"quote\": \"PET 실버\"}, {\"field\": \"규격\", \"value\": \"86×54\", \"quote\": \"86x54\"}, {\"field\": \"수량\", \"value\": 200, \"quote\": \"200장\"}, {\"field\": \"인쇄면\", \"value\": \"양면\", \"quote\": \"양면\"}, {\"field\": \"납기\", \"value\": \"2026-12-30\", \"quote\": \"12월 30일까지\"}], \"excluded\": [{\"field\": \"후가공\", \"value\": \"박\", \"quote\": \"금박은 빼주시고\"}], \"customer_hold\": [], \"notes\": []}",
+  "received_at": "2026-12-12",
+  "status_code": "PASS",
+  "rules": [],
+  "codes": []
+ },
+ {
+  "run": "run_dates_final/S2_명함_금박_해제@2026-12-12_r1.jsonl",
+  "item": "명함",
+  "conversation": "고객: 안녕하세요 명함 주문하려고요\n고객: PET 실버 명함 86x54 200장 양면이고 로고에 금박 넣어주세요. 12월 30일까지 받을 수 있을까요?\n가게: 선택하신 PET 용지에는 박 가공을 넣을 수 없습니다. 어떻게 진행할까요?\n고객: 아 그럼 금박은 빼주시고 나머지는 그대로 해주세요",
+  "reading": "{\"fields\": [{\"field\": \"용지\", \"value\": \"PET 실버\", \"quote\": \"PET 실버\"}, {\"field\": \"규격\", \"value\": \"86×54\", \"quote\": \"86x54\"}, {\"field\": \"수량\", \"value\": 200, \"quote\": \"200장\"}, {\"field\": \"인쇄면\", \"value\": \"양면\", \"quote\": \"양면\"}, {\"field\": \"납기\", \"value\": \"2026-12-30\", \"quote\": \"12월 30일까지\"}], \"excluded\": [{\"field\": \"후가공\", \"value\": \"박\", \"quote\": \"금박은 빼주시고\"}], \"customer_hold\": [], \"notes\": []}",
+  "received_at": "2026-12-12",
+  "status_code": "PASS",
+  "rules": [],
+  "codes": []
+ },
+ {
+  "run": "run_dates_final/S2_명함_금박_해제@2026-12-12_r2.jsonl",
+  "item": "명함",
+  "conversation": "고객: 안녕하세요 명함 주문하려고요\n고객: PET 실버 명함 86x54 200장 양면이고 로고에 금박 넣어주세요. 12월 30일까지 받을 수 있을까요?\n가게: 선택하신 PET 용지에는 박 가공을 넣을 수 없습니다. 어떻게 진행할까요?\n고객: 아 그럼 금박은 빼주시고 나머지는 그대로 해주세요",
+  "reading": "{\"fields\": [{\"field\": \"용지\", \"value\": \"PET 실버\", \"quote\": \"PET 실버\"}, {\"field\": \"규격\", \"value\": \"86×54\", \"quote\": \"86x54\"}, {\"field\": \"수량\", \"value\": 200, \"quote\": \"200장\"}, {\"field\": \"인쇄면\", \"value\": \"양면\", \"quote\": \"양면\"}, {\"field\": \"납기\", \"value\": \"2026-12-30\", \"quote\": \"12월 30일까지\"}], \"excluded\": [{\"field\": \"후가공\", \"value\": \"박\", \"quote\": \"금박은 빼주시고\"}], \"customer_hold\": [], \"notes\": []}",
+  "received_at": "2026-12-12",
+  "status_code": "PASS",
+  "rules": [],
+  "codes": []
+ },
+ {
+  "run": "run_dates_final/S2_명함_금박_해제@2026-12-21_r0.jsonl",
+  "item": "명함",
+  "conversation": "고객: 안녕하세요 명함 주문하려고요\n고객: PET 실버 명함 86x54 200장 양면이고 로고에 금박 넣어주세요. 12월 30일까지 받을 수 있을까요?\n가게: 선택하신 PET 용지에는 박 가공을 넣을 수 없습니다. 어떻게 진행할까요?\n고객: 아 그럼 금박은 빼주시고 나머지는 그대로 해주세요",
+  "reading": "{\"fields\": [{\"field\": \"용지\", \"value\": \"PET 실버\", \"quote\": \"PET 실버\"}, {\"field\": \"규격\", \"value\": \"86×54\", \"quote\": \"86x54\"}, {\"field\": \"수량\", \"value\": 200, \"quote\": \"200장\"}, {\"field\": \"인쇄면\", \"value\": \"양면\", \"quote\": \"양면\"}, {\"field\": \"납기\", \"value\": \"2026-12-30\", \"quote\": \"12월 30일까지\"}], \"excluded\": [{\"field\": \"후가공\", \"value\": \"박\", \"quote\": \"금박은 빼주시고\"}], \"customer_hold\": [], \"notes\": []}",
+  "received_at": "2026-12-21",
+  "status_code": "PASS",
+  "rules": [],
+  "codes": []
+ },
+ {
+  "run": "run_dates_final/S2_명함_금박_해제@2026-12-21_r1.jsonl",
+  "item": "명함",
+  "conversation": "고객: 안녕하세요 명함 주문하려고요\n고객: PET 실버 명함 86x54 200장 양면이고 로고에 금박 넣어주세요. 12월 30일까지 받을 수 있을까요?\n가게: 선택하신 PET 용지에는 박 가공을 넣을 수 없습니다. 어떻게 진행할까요?\n고객: 아 그럼 금박은 빼주시고 나머지는 그대로 해주세요",
+  "reading": "{\"fields\": [{\"field\": \"용지\", \"value\": \"PET 실버\", \"quote\": \"PET 실버\"}, {\"field\": \"규격\", \"value\": \"86×54\", \"quote\": \"86x54\"}, {\"field\": \"수량\", \"value\": 200, \"quote\": \"200장\"}, {\"field\": \"인쇄면\", \"value\": \"양면\", \"quote\": \"양면\"}, {\"field\": \"납기\", \"value\": \"2026-12-30\", \"quote\": \"12월 30일까지\"}], \"excluded\": [{\"field\": \"후가공\", \"value\": \"박\", \"quote\": \"금박은 빼주시고\"}], \"customer_hold\": [], \"notes\": []}",
+  "received_at": "2026-12-21",
+  "status_code": "PASS",
+  "rules": [],
+  "codes": []
+ },
+ {
+  "run": "run_dates_final/S2_명함_금박_해제@2026-12-21_r2.jsonl",
+  "item": "명함",
+  "conversation": "고객: 안녕하세요 명함 주문하려고요\n고객: PET 실버 명함 86x54 200장 양면이고 로고에 금박 넣어주세요. 12월 30일까지 받을 수 있을까요?\n가게: 선택하신 PET 용지에는 박 가공을 넣을 수 없습니다. 어떻게 진행할까요?\n고객: 아 그럼 금박은 빼주시고 나머지는 그대로 해주세요",
+  "reading": "{\"fields\":[{\"field\":\"용지\",\"value\":\"PET 실버\",\"quote\":\"PET 실버\"},{\"field\":\"규격\",\"value\":\"86×54\",\"quote\":\"86x54\"},{\"field\":\"수량\",\"value\":200,\"quote\":\"200장\"},{\"field\":\"인쇄면\",\"value\":\"양면\",\"quote\":\"양면\"},{\"field\":\"납기\",\"value\":\"2026-12-30\",\"quote\":\"12월 30일까지\"}],\"excluded\":[{\"field\":\"후가공\",\"value\":\"박\",\"quote\":\"금박은 빼주시고\"}],\"customer_hold\":[],\"notes\":[]}",
+  "received_at": "2026-12-21",
+  "status_code": "PASS",
+  "rules": [],
+  "codes": []
+ },
+ {
+  "run": "run_dates_final/S3_리플렛_오시뺌_보류@2026-12-12_r0.jsonl",
+  "item": "리플렛",
+  "conversation": "고객: 리플렛 A4 3단 접지로 1000부요. 아트지 200g 양면 칼라로 해주시고 12월 29일까지 부탁드려요\n고객: 접는 선 눌린 자국은 싫어서 오시는 빼주세요",
+  "reading": "{\"fields\": [{\"field\": \"규격\", \"value\": \"A4\", \"quote\": \"리플렛 A4 3단 접지로\"}, {\"field\": \"접지\", \"value\": \"3단\", \"quote\": \"3단 접지로\"}, {\"field\": \"수량\", \"value\": 1000, \"quote\": \"1000부요\"}, {\"field\": \"용지\", \"value\": \"아트지\", \"quote\": \"아트지 200g\"}, {\"field\": \"평량\", \"value\": 200, \"quote\": \"아트지 200g\"}, {\"field\": \"인쇄면\", \"value\": \"양면\", \"quote\": \"양면 칼라로 해주시고\"}, {\"field\": \"납기\", \"value\": \"2026-12-29\", \"quote\": \"12월 29일까지 부탁드려요\"}], \"excluded\": [{\"field\": \"오시\", \"value\": \"true\", \"quote\": \"접는 선 눌린 자국은 싫어서 오시는 빼주세요\"}], \"customer_hold\": [], \"notes\": []}",
+  "received_at": "2026-12-12",
+  "status_code": "HOLD",
+  "rules": [
+   "LF-H01"
+  ],
+  "codes": []
+ },
+ {
+  "run": "run_dates_final/S3_리플렛_오시뺌_보류@2026-12-12_r1.jsonl",
+  "item": "리플렛",
+  "conversation": "고객: 리플렛 A4 3단 접지로 1000부요. 아트지 200g 양면 칼라로 해주시고 12월 29일까지 부탁드려요\n고객: 접는 선 눌린 자국은 싫어서 오시는 빼주세요",
+  "reading": "{\"fields\":[{\"field\":\"규격\",\"value\":\"A4\",\"quote\":\"리플렛 A4 3단 접지로\"},{\"field\":\"접지\",\"value\":\"3단\",\"quote\":\"3단 접지로\"},{\"field\":\"수량\",\"value\":1000,\"quote\":\"1000부요\"},{\"field\":\"용지\",\"value\":\"아트지\",\"quote\":\"아트지 200g\"},{\"field\":\"평량\",\"value\":200,\"quote\":\"아트지 200g\"},{\"field\":\"인쇄면\",\"value\":\"양면\",\"quote\":\"양면 칼라로\"},{\"field\":\"납기\",\"value\":\"2026-12-29\",\"quote\":\"12월 29일까지 부탁드려요\"}],\"excluded\":[{\"field\":\"오시\",\"value\":true,\"quote\":\"접는 선 눌린 자국은 싫어서 오시는 빼주세요\"}],\"customer_hold\":[],\"notes\":[]}",
+  "received_at": "2026-12-12",
+  "status_code": "HOLD",
+  "rules": [
+   "LF-H01"
+  ],
+  "codes": []
+ },
+ {
+  "run": "run_dates_final/S3_리플렛_오시뺌_보류@2026-12-12_r2.jsonl",
+  "item": "리플렛",
+  "conversation": "고객: 리플렛 A4 3단 접지로 1000부요. 아트지 200g 양면 칼라로 해주시고 12월 29일까지 부탁드려요\n고객: 접는 선 눌린 자국은 싫어서 오시는 빼주세요",
+  "reading": "{\"fields\":[{\"field\":\"규격\",\"value\":\"A4\",\"quote\":\"리플렛 A4 3단 접지로\"},{\"field\":\"접지\",\"value\":\"3단\",\"quote\":\"3단 접지로\"},{\"field\":\"수량\",\"value\":1000,\"quote\":\"1000부요\"},{\"field\":\"용지\",\"value\":\"아트지\",\"quote\":\"아트지 200g\"},{\"field\":\"평량\",\"value\":200,\"quote\":\"아트지 200g\"},{\"field\":\"인쇄면\",\"value\":\"양면\",\"quote\":\"양면 칼라로\"},{\"field\":\"납기\",\"value\":\"2026-12-29\",\"quote\":\"12월 29일까지 부탁드려요\"}],\"excluded\":[{\"field\":\"오시\",\"value\":\"true\",\"quote\":\"접는 선 눌린 자국은 싫어서 오시는 빼주세요\"}],\"customer_hold\":[],\"notes\":[]}",
+  "received_at": "2026-12-12",
+  "status_code": "HOLD",
+  "rules": [
+   "LF-H01"
+  ],
+  "codes": []
+ },
+ {
+  "run": "run_dates_final/S3_리플렛_오시뺌_보류@2026-12-21_r0.jsonl",
+  "item": "리플렛",
+  "conversation": "고객: 리플렛 A4 3단 접지로 1000부요. 아트지 200g 양면 칼라로 해주시고 12월 29일까지 부탁드려요\n고객: 접는 선 눌린 자국은 싫어서 오시는 빼주세요",
+  "reading": "{\"fields\": [{\"field\": \"규격\", \"value\": \"A4\", \"quote\": \"리플렛 A4\"}, {\"field\": \"접지\", \"value\": \"3단\", \"quote\": \"3단 접지\"}, {\"field\": \"수량\", \"value\": 1000, \"quote\": \"1000부\"}, {\"field\": \"용지\", \"value\": \"아트지\", \"quote\": \"아트지 200g\"}, {\"field\": \"평량\", \"value\": 200, \"quote\": \"아트지 200g\"}, {\"field\": \"인쇄면\", \"value\": \"양면\", \"quote\": \"양면 칼라\"}, {\"field\": \"납기\", \"value\": \"2026-12-29\", \"quote\": \"12월 29일까지\"}], \"excluded\": [{\"field\": \"오시\", \"value\": true, \"quote\": \"접는 선 눌린 자국은 싫어서 오시는 빼주세요\"}], \"customer_hold\": [], \"notes\": []}",
+  "received_at": "2026-12-21",
+  "status_code": "HOLD",
+  "rules": [
+   "LF-H01"
+  ],
+  "codes": []
+ },
+ {
+  "run": "run_dates_final/S3_리플렛_오시뺌_보류@2026-12-21_r1.jsonl",
+  "item": "리플렛",
+  "conversation": "고객: 리플렛 A4 3단 접지로 1000부요. 아트지 200g 양면 칼라로 해주시고 12월 29일까지 부탁드려요\n고객: 접는 선 눌린 자국은 싫어서 오시는 빼주세요",
+  "reading": "{\"fields\":[{\"field\":\"규격\",\"value\":\"A4\",\"quote\":\"리플렛 A4 3단 접지로\"},{\"field\":\"접지\",\"value\":\"3단\",\"quote\":\"3단 접지로\"},{\"field\":\"수량\",\"value\":1000,\"quote\":\"1000부요\"},{\"field\":\"용지\",\"value\":\"아트지\",\"quote\":\"아트지 200g\"},{\"field\":\"평량\",\"value\":200,\"quote\":\"아트지 200g\"},{\"field\":\"인쇄면\",\"value\":\"양면\",\"quote\":\"양면 칼라로\"},{\"field\":\"납기\",\"value\":\"2026-12-29\",\"quote\":\"12월 29일까지 부탁드려요\"}],\"excluded\":[{\"field\":\"오시\",\"value\":true,\"quote\":\"오시는 빼주세요\"}],\"customer_hold\":[],\"notes\":[]}",
+  "received_at": "2026-12-21",
+  "status_code": "HOLD",
+  "rules": [
+   "LF-H01"
+  ],
+  "codes": []
+ },
+ {
+  "run": "run_dates_final/S3_리플렛_오시뺌_보류@2026-12-21_r2.jsonl",
+  "item": "리플렛",
+  "conversation": "고객: 리플렛 A4 3단 접지로 1000부요. 아트지 200g 양면 칼라로 해주시고 12월 29일까지 부탁드려요\n고객: 접는 선 눌린 자국은 싫어서 오시는 빼주세요",
+  "reading": "{\"fields\": [{\"field\": \"규격\", \"value\": \"A4\", \"quote\": \"리플렛 A4 3단 접지로\"}, {\"field\": \"접지\", \"value\": \"3단\", \"quote\": \"3단 접지로\"}, {\"field\": \"수량\", \"value\": 1000, \"quote\": \"1000부요\"}, {\"field\": \"용지\", \"value\": \"아트지\", \"quote\": \"아트지 200g\"}, {\"field\": \"평량\", \"value\": 200, \"quote\": \"아트지 200g\"}, {\"field\": \"인쇄면\", \"value\": \"양면\", \"quote\": \"양면 칼라로\"}, {\"field\": \"납기\", \"value\": \"2026-12-29\", \"quote\": \"12월 29일까지 부탁드려요\"}], \"excluded\": [{\"field\": \"오시\", \"value\": \"true\", \"quote\": \"접는 선 눌린 자국은 싫어서 오시는 빼주세요\"}], \"customer_hold\": [], \"notes\": []}",
+  "received_at": "2026-12-21",
+  "status_code": "HOLD",
+  "rules": [
+   "LF-H01"
+  ],
+  "codes": []
+ },
+ {
+  "run": "run_dates_final/S4_현수막_통풍_큐방_보류@2026-12-12_r0.jsonl",
+  "item": "현수막",
+  "conversation": "고객: 통풍 현수막 5미터에 90센티 두 개요. 유리창에 붙일 거라 큐방으로 달아주세요. 12월 28일까지요",
+  "reading": "{\"fields\": [{\"field\": \"소재\", \"value\": \"메쉬\", \"quote\": \"통풍 현수막\"}, {\"field\": \"규격\", \"value\": \"500x90cm\", \"quote\": \"5미터에 90센티\"}, {\"field\": \"수량\", \"value\": 2, \"quote\": \"두 개요\"}, {\"field\": \"마감\", \"value\": \"큐방\", \"quote\": \"큐방으로 달아주세요\"}, {\"field\": \"납기\", \"value\": \"2026-12-28\", \"quote\": \"12월 28일까지요\"}], \"excluded\": [], \"customer_hold\": [], \"notes\": [\"유리창 부착 용도\"]}",
+  "received_at": "2026-12-12",
+  "status_code": "HOLD",
+  "rules": [
+   "BN-H01"
+  ],
+  "codes": []
+ },
+ {
+  "run": "run_dates_final/S4_현수막_통풍_큐방_보류@2026-12-12_r1.jsonl",
+  "item": "현수막",
+  "conversation": "고객: 통풍 현수막 5미터에 90센티 두 개요. 유리창에 붙일 거라 큐방으로 달아주세요. 12월 28일까지요",
+  "reading": "{\"fields\": [{\"field\": \"소재\", \"value\": \"메쉬\", \"quote\": \"통풍 현수막\"}, {\"field\": \"규격\", \"value\": \"500x90cm\", \"quote\": \"5미터에 90센티\"}, {\"field\": \"수량\", \"value\": 2, \"quote\": \"두 개요\"}, {\"field\": \"마감\", \"value\": \"큐방\", \"quote\": \"큐방으로 달아주세요\"}, {\"field\": \"납기\", \"value\": \"2026-12-28\", \"quote\": \"12월 28일까지요\"}], \"excluded\": [], \"customer_hold\": [], \"notes\": [\"유리창 부착 용도\"]}",
+  "received_at": "2026-12-12",
+  "status_code": "HOLD",
+  "rules": [
+   "BN-H01"
+  ],
+  "codes": []
+ },
+ {
+  "run": "run_dates_final/S4_현수막_통풍_큐방_보류@2026-12-12_r2.jsonl",
+  "item": "현수막",
+  "conversation": "고객: 통풍 현수막 5미터에 90센티 두 개요. 유리창에 붙일 거라 큐방으로 달아주세요. 12월 28일까지요",
+  "reading": "{\"fields\": [{\"field\": \"소재\", \"value\": \"메쉬\", \"quote\": \"통풍 현수막\"}, {\"field\": \"규격\", \"value\": \"500x90cm\", \"quote\": \"5미터에 90센티\"}, {\"field\": \"수량\", \"value\": 2, \"quote\": \"두 개요\"}, {\"field\": \"마감\", \"value\": \"큐방\", \"quote\": \"큐방으로 달아주세요\"}, {\"field\": \"납기\", \"value\": \"2026-12-28\", \"quote\": \"12월 28일까지요\"}], \"excluded\": [], \"customer_hold\": [], \"notes\": [\"유리창 부착 용도\"]}",
+  "received_at": "2026-12-12",
+  "status_code": "HOLD",
+  "rules": [
+   "BN-H01"
+  ],
+  "codes": []
+ },
+ {
+  "run": "run_dates_final/S4_현수막_통풍_큐방_보류@2026-12-21_r0.jsonl",
+  "item": "현수막",
+  "conversation": "고객: 통풍 현수막 5미터에 90센티 두 개요. 유리창에 붙일 거라 큐방으로 달아주세요. 12월 28일까지요",
+  "reading": "{\"fields\":[{\"field\":\"소재\",\"value\":\"메쉬\",\"quote\":\"통풍 현수막\"},{\"field\":\"규격\",\"value\":\"500x90cm\",\"quote\":\"5미터에 90센티\"},{\"field\":\"수량\",\"value\":2,\"quote\":\"두 개요\"},{\"field\":\"마감\",\"value\":\"큐방\",\"quote\":\"큐방으로 달아주세요\"},{\"field\":\"납기\",\"value\":\"2026-12-28\",\"quote\":\"12월 28일까지요\"}],\"excluded\":[],\"customer_hold\":[],\"notes\":[\"유리창 부착용\"]}",
+  "received_at": "2026-12-21",
+  "status_code": "HOLD",
+  "rules": [
+   "BN-H01"
+  ],
+  "codes": []
+ },
+ {
+  "run": "run_dates_final/S4_현수막_통풍_큐방_보류@2026-12-21_r1.jsonl",
+  "item": "현수막",
+  "conversation": "고객: 통풍 현수막 5미터에 90센티 두 개요. 유리창에 붙일 거라 큐방으로 달아주세요. 12월 28일까지요",
+  "reading": "{\"fields\":[{\"field\":\"소재\",\"value\":\"메쉬\",\"quote\":\"통풍 현수막\"},{\"field\":\"규격\",\"value\":\"500x90cm\",\"quote\":\"5미터에 90센티\"},{\"field\":\"수량\",\"value\":2,\"quote\":\"두 개요\"},{\"field\":\"마감\",\"value\":\"큐방\",\"quote\":\"큐방으로 달아주세요\"},{\"field\":\"납기\",\"value\":\"2026-12-28\",\"quote\":\"12월 28일까지요\"}],\"excluded\":[],\"customer_hold\":[],\"notes\":[\"유리창 부착용\"]}",
+  "received_at": "2026-12-21",
+  "status_code": "HOLD",
+  "rules": [
+   "BN-H01"
+  ],
+  "codes": []
+ },
+ {
+  "run": "run_dates_final/S4_현수막_통풍_큐방_보류@2026-12-21_r2.jsonl",
+  "item": "현수막",
+  "conversation": "고객: 통풍 현수막 5미터에 90센티 두 개요. 유리창에 붙일 거라 큐방으로 달아주세요. 12월 28일까지요",
+  "reading": "{\"fields\": [{\"field\": \"소재\", \"value\": \"메쉬\", \"quote\": \"통풍 현수막\"}, {\"field\": \"규격\", \"value\": \"500x90cm\", \"quote\": \"5미터에 90센티\"}, {\"field\": \"수량\", \"value\": 2, \"quote\": \"두 개요\"}, {\"field\": \"마감\", \"value\": \"큐방\", \"quote\": \"큐방으로 달아주세요\"}, {\"field\": \"납기\", \"value\": \"2026-12-28\", \"quote\": \"12월 28일까지요\"}], \"excluded\": [], \"customer_hold\": [], \"notes\": [\"유리창에 부착 용도\"]}",
+  "received_at": "2026-12-21",
+  "status_code": "HOLD",
+  "rules": [
+   "BN-H01"
+  ],
+  "codes": []
+ },
+ {
+  "run": "run_dates_final/S5_현수막_정상@2026-12-12_r0.jsonl",
+  "item": "현수막",
+  "conversation": "고객: 일반 현수막천으로 가로 3미터 세로 90센티 하나 해주세요. 네 귀퉁이에 아일렛 박아주시고 12월 27일까지 받을게요",
+  "reading": "{\"fields\": [{\"field\": \"소재\", \"value\": \"일반 현수막천\", \"quote\": \"일반 현수막천으로\"}, {\"field\": \"규격\", \"value\": \"300x90cm\", \"quote\": \"가로 3미터 세로 90센티\"}, {\"field\": \"수량\", \"value\": 1, \"quote\": \"하나 해주세요\"}, {\"field\": \"마감\", \"value\": \"아일렛\", \"quote\": \"네 귀퉁이에 아일렛 박아주시고\"}, {\"field\": \"타공수\", \"value\": 4, \"quote\": \"네 귀퉁이에 아일렛\"}, {\"field\": \"납기\", \"value\": \"2026-12-27\", \"quote\": \"12월 27일까지 받을게요\"}], \"excluded\": [], \"customer_hold\": [], \"notes\": []}",
+  "received_at": "2026-12-12",
+  "status_code": "PASS",
+  "rules": [],
+  "codes": []
+ },
+ {
+  "run": "run_dates_final/S5_현수막_정상@2026-12-12_r1.jsonl",
+  "item": "현수막",
+  "conversation": "고객: 일반 현수막천으로 가로 3미터 세로 90센티 하나 해주세요. 네 귀퉁이에 아일렛 박아주시고 12월 27일까지 받을게요",
+  "reading": "{\"fields\": [{\"field\": \"소재\", \"value\": \"일반 현수막천\", \"quote\": \"일반 현수막천으로\"}, {\"field\": \"규격\", \"value\": \"300x90cm\", \"quote\": \"가로 3미터 세로 90센티\"}, {\"field\": \"수량\", \"value\": 1, \"quote\": \"하나 해주세요\"}, {\"field\": \"마감\", \"value\": \"아일렛\", \"quote\": \"아일렛 박아주시고\"}, {\"field\": \"타공수\", \"value\": 4, \"quote\": \"네 귀퉁이에 아일렛\"}, {\"field\": \"타공위치지정\", \"value\": true, \"quote\": \"네 귀퉁이에 아일렛 박아주시고\"}, {\"field\": \"납기\", \"value\": \"2026-12-27\", \"quote\": \"12월 27일까지 받을게요\"}], \"excluded\": [], \"customer_hold\": [], \"notes\": []}",
+  "received_at": "2026-12-12",
+  "status_code": "PASS",
+  "rules": [],
+  "codes": []
+ },
+ {
+  "run": "run_dates_final/S5_현수막_정상@2026-12-12_r2.jsonl",
+  "item": "현수막",
+  "conversation": "고객: 일반 현수막천으로 가로 3미터 세로 90센티 하나 해주세요. 네 귀퉁이에 아일렛 박아주시고 12월 27일까지 받을게요",
+  "reading": "{\"fields\":[{\"field\":\"소재\",\"value\":\"일반 현수막천\",\"quote\":\"일반 현수막천으로\"},{\"field\":\"규격\",\"value\":\"300x90cm\",\"quote\":\"가로 3미터 세로 90센티\"},{\"field\":\"수량\",\"value\":1,\"quote\":\"하나 해주세요\"},{\"field\":\"마감\",\"value\":\"아일렛\",\"quote\":\"네 귀퉁이에 아일렛 박아주시고\"},{\"field\":\"타공수\",\"value\":4,\"quote\":\"네 귀퉁이에 아일렛\"},{\"field\":\"타공위치지정\",\"value\":true,\"quote\":\"네 귀퉁이에 아일렛\"},{\"field\":\"납기\",\"value\":\"2026-12-27\",\"quote\":\"12월 27일까지 받을게요\"}],\"excluded\":[],\"customer_hold\":[],\"notes\":[]}",
+  "received_at": "2026-12-12",
+  "status_code": "PASS",
+  "rules": [],
+  "codes": []
+ },
+ {
+  "run": "run_dates_final/S5_현수막_정상@2026-12-21_r0.jsonl",
+  "item": "현수막",
+  "conversation": "고객: 일반 현수막천으로 가로 3미터 세로 90센티 하나 해주세요. 네 귀퉁이에 아일렛 박아주시고 12월 27일까지 받을게요",
+  "reading": "{\"fields\": [{\"field\": \"소재\", \"value\": \"일반 현수막천\", \"quote\": \"일반 현수막천으로\"}, {\"field\": \"규격\", \"value\": \"300x90cm\", \"quote\": \"가로 3미터 세로 90센티\"}, {\"field\": \"수량\", \"value\": 1, \"quote\": \"하나 해주세요\"}, {\"field\": \"마감\", \"value\": \"아일렛\", \"quote\": \"네 귀퉁이에 아일렛 박아주시고\"}, {\"field\": \"타공수\", \"value\": 4, \"quote\": \"네 귀퉁이에 아일렛 박아주시고\"}, {\"field\": \"타공위치지정\", \"value\": true, \"quote\": \"네 귀퉁이에 아일렛 박아주시고\"}, {\"field\": \"납기\", \"value\": \"2026-12-27\", \"quote\": \"12월 27일까지 받을게요\"}], \"excluded\": [], \"customer_hold\": [], \"notes\": []}",
+  "received_at": "2026-12-21",
+  "status_code": "PASS",
+  "rules": [],
+  "codes": []
+ },
+ {
+  "run": "run_dates_final/S5_현수막_정상@2026-12-21_r1.jsonl",
+  "item": "현수막",
+  "conversation": "고객: 일반 현수막천으로 가로 3미터 세로 90센티 하나 해주세요. 네 귀퉁이에 아일렛 박아주시고 12월 27일까지 받을게요",
+  "reading": "{\"fields\": [{\"field\": \"소재\", \"value\": \"일반 현수막천\", \"quote\": \"일반 현수막천으로\"}, {\"field\": \"규격\", \"value\": \"300x90cm\", \"quote\": \"가로 3미터 세로 90센티\"}, {\"field\": \"수량\", \"value\": 1, \"quote\": \"하나 해주세요\"}, {\"field\": \"마감\", \"value\": \"아일렛\", \"quote\": \"네 귀퉁이에 아일렛 박아주시고\"}, {\"field\": \"타공수\", \"value\": 4, \"quote\": \"네 귀퉁이에 아일렛 박아주시고\"}, {\"field\": \"타공위치지정\", \"value\": true, \"quote\": \"네 귀퉁이에 아일렛\"}, {\"field\": \"납기\", \"value\": \"2026-12-27\", \"quote\": \"12월 27일까지 받을게요\"}], \"excluded\": [], \"customer_hold\": [], \"notes\": []}",
+  "received_at": "2026-12-21",
+  "status_code": "PASS",
+  "rules": [],
+  "codes": []
+ },
+ {
+  "run": "run_dates_final/S5_현수막_정상@2026-12-21_r2.jsonl",
+  "item": "현수막",
+  "conversation": "고객: 일반 현수막천으로 가로 3미터 세로 90센티 하나 해주세요. 네 귀퉁이에 아일렛 박아주시고 12월 27일까지 받을게요",
+  "reading": "{\"fields\":[{\"field\":\"소재\",\"value\":\"일반 현수막천\",\"quote\":\"일반 현수막천으로\"},{\"field\":\"규격\",\"value\":\"300x90cm\",\"quote\":\"가로 3미터 세로 90센티\"},{\"field\":\"수량\",\"value\":1,\"quote\":\"하나 해주세요\"},{\"field\":\"마감\",\"value\":\"아일렛\",\"quote\":\"아일렛 박아주시고\"},{\"field\":\"타공수\",\"value\":4,\"quote\":\"네 귀퉁이에 아일렛\"},{\"field\":\"납기\",\"value\":\"2026-12-27\",\"quote\":\"12월 27일까지 받을게요\"}],\"excluded\":[],\"customer_hold\":[],\"notes\":[]}",
+  "received_at": "2026-12-21",
+  "status_code": "PASS",
+  "rules": [],
+  "codes": []
+ },
+ {
+  "run": "run_dates_final/S6_명함_납기빠짐_확인@2026-12-12_r0.jsonl",
+  "item": "명함",
+  "conversation": "고객: 스노우지 명함 90x50 양면으로 500장이요. 디자인 파일은 메일로 보낼게요",
+  "reading": "{\"fields\":[{\"field\":\"용지\",\"value\":\"스노우지\",\"quote\":\"스노우지\"},{\"field\":\"규격\",\"value\":\"90×50\",\"quote\":\"90x50\"},{\"field\":\"인쇄면\",\"value\":\"양면\",\"quote\":\"양면\"},{\"field\":\"수량\",\"value\":500,\"quote\":\"500장\"}],\"excluded\":[],\"customer_hold\":[],\"notes\":[\"디자인 파일 메일로 보냄\"]}",
+  "received_at": "2026-12-12",
+  "status_code": "ASK",
+  "rules": [],
+  "codes": [
+   "field.missing"
+  ]
+ },
+ {
+  "run": "run_dates_final/S6_명함_납기빠짐_확인@2026-12-12_r1.jsonl",
+  "item": "명함",
+  "conversation": "고객: 스노우지 명함 90x50 양면으로 500장이요. 디자인 파일은 메일로 보낼게요",
+  "reading": "{\"fields\": [{\"field\": \"용지\", \"value\": \"스노우지\", \"quote\": \"스노우지\"}, {\"field\": \"규격\", \"value\": \"90×50\", \"quote\": \"90x50\"}, {\"field\": \"인쇄면\", \"value\": \"양면\", \"quote\": \"양면으로\"}, {\"field\": \"수량\", \"value\": 500, \"quote\": \"500장이요\"}], \"excluded\": [], \"customer_hold\": [], \"notes\": [\"디자인 파일 메일로 보냄\"]}",
+  "received_at": "2026-12-12",
+  "status_code": "ASK",
+  "rules": [],
+  "codes": [
+   "field.missing"
+  ]
+ },
+ {
+  "run": "run_dates_final/S6_명함_납기빠짐_확인@2026-12-12_r2.jsonl",
+  "item": "명함",
+  "conversation": "고객: 스노우지 명함 90x50 양면으로 500장이요. 디자인 파일은 메일로 보낼게요",
+  "reading": "{\"fields\":[{\"field\":\"용지\",\"value\":\"스노우지\",\"quote\":\"스노우지\"},{\"field\":\"규격\",\"value\":\"90×50\",\"quote\":\"90x50\"},{\"field\":\"인쇄면\",\"value\":\"양면\",\"quote\":\"양면\"},{\"field\":\"수량\",\"value\":500,\"quote\":\"500장\"}],\"excluded\":[],\"customer_hold\":[],\"notes\":[\"디자인 파일 메일로 보냄\"]}",
+  "received_at": "2026-12-12",
+  "status_code": "ASK",
+  "rules": [],
+  "codes": [
+   "field.missing"
+  ]
+ },
+ {
+  "run": "run_dates_final/S6_명함_납기빠짐_확인@2026-12-21_r0.jsonl",
+  "item": "명함",
+  "conversation": "고객: 스노우지 명함 90x50 양면으로 500장이요. 디자인 파일은 메일로 보낼게요",
+  "reading": "{\"fields\": [{\"field\": \"용지\", \"value\": \"스노우지\", \"quote\": \"스노우지\"}, {\"field\": \"규격\", \"value\": \"90×50\", \"quote\": \"90x50\"}, {\"field\": \"인쇄면\", \"value\": \"양면\", \"quote\": \"양면으로\"}, {\"field\": \"수량\", \"value\": 500, \"quote\": \"500장이요\"}], \"excluded\": [], \"customer_hold\": [], \"notes\": [\"디자인 파일 메일로 보냄\"]}",
+  "received_at": "2026-12-21",
+  "status_code": "ASK",
+  "rules": [],
+  "codes": [
+   "field.missing"
+  ]
+ },
+ {
+  "run": "run_dates_final/S6_명함_납기빠짐_확인@2026-12-21_r1.jsonl",
+  "item": "명함",
+  "conversation": "고객: 스노우지 명함 90x50 양면으로 500장이요. 디자인 파일은 메일로 보낼게요",
+  "reading": "{\"fields\": [{\"field\": \"용지\", \"value\": \"스노우지\", \"quote\": \"스노우지\"}, {\"field\": \"규격\", \"value\": \"90×50\", \"quote\": \"90x50\"}, {\"field\": \"인쇄면\", \"value\": \"양면\", \"quote\": \"양면\"}, {\"field\": \"수량\", \"value\": 500, \"quote\": \"500장\"}], \"excluded\": [], \"customer_hold\": [], \"notes\": [\"디자인 파일 메일로 보냄\"]}",
+  "received_at": "2026-12-21",
+  "status_code": "ASK",
+  "rules": [],
+  "codes": [
+   "field.missing"
+  ]
+ },
+ {
+  "run": "run_dates_final/S6_명함_납기빠짐_확인@2026-12-21_r2.jsonl",
+  "item": "명함",
+  "conversation": "고객: 스노우지 명함 90x50 양면으로 500장이요. 디자인 파일은 메일로 보낼게요",
+  "reading": "{\"fields\": [{\"field\": \"용지\", \"value\": \"스노우지\", \"quote\": \"스노우지\"}, {\"field\": \"규격\", \"value\": \"90×50\", \"quote\": \"90x50\"}, {\"field\": \"인쇄면\", \"value\": \"양면\", \"quote\": \"양면\"}, {\"field\": \"수량\", \"value\": 500, \"quote\": \"500장\"}], \"excluded\": [], \"customer_hold\": [], \"notes\": [\"디자인 파일 메일로 보냄\"]}",
+  "received_at": "2026-12-21",
+  "status_code": "ASK",
+  "rules": [],
+  "codes": [
+   "field.missing"
+  ]
+ },
+ {
+  "run": "run_dates_final/S7_리플렛_오시뺌_해제@2026-12-12_r0.jsonl",
+  "item": "리플렛",
+  "conversation": "고객: 리플렛 A4 3단 접지로 1000부요. 아트지 200g 양면 칼라로 해주시고 12월 29일까지 부탁드려요\n고객: 접는 선 눌린 자국은 싫어서 오시는 빼주세요\n가게: 200g 종이를 오시 없이 접으면 접힌 자리가 터질 수 있어 오시를 꼭 넣어야 합니다. 넣어도 될까요?\n고객: 아 그렇군요 그럼 오시 넣어서 해주세요",
+  "reading": "{\"fields\": [{\"field\": \"규격\", \"value\": \"A4\", \"quote\": \"리플렛 A4 3단 접지로\"}, {\"field\": \"접지\", \"value\": \"3단\", \"quote\": \"3단 접지로\"}, {\"field\": \"수량\", \"value\": 1000, \"quote\": \"1000부요\"}, {\"field\": \"용지\", \"value\": \"아트지\", \"quote\": \"아트지 200g\"}, {\"field\": \"평량\", \"value\": 200, \"quote\": \"아트지 200g\"}, {\"field\": \"인쇄면\", \"value\": \"양면\", \"quote\": \"양면 칼라로\"}, {\"field\": \"납기\", \"value\": \"2026-12-29\", \"quote\": \"12월 29일까지 부탁드려요\"}, {\"field\": \"오시\", \"value\": true, \"quote\": \"오시 넣어서 해주세요\", \"store_quote\": \"오시를 꼭 넣어야 합니다. 넣어도 될까요?\"}], \"excluded\": [], \"customer_hold\": [], \"notes\": []}",
+  "received_at": "2026-12-12",
+  "status_code": "PASS",
+  "rules": [],
+  "codes": []
+ },
+ {
+  "run": "run_dates_final/S7_리플렛_오시뺌_해제@2026-12-12_r1.jsonl",
+  "item": "리플렛",
+  "conversation": "고객: 리플렛 A4 3단 접지로 1000부요. 아트지 200g 양면 칼라로 해주시고 12월 29일까지 부탁드려요\n고객: 접는 선 눌린 자국은 싫어서 오시는 빼주세요\n가게: 200g 종이를 오시 없이 접으면 접힌 자리가 터질 수 있어 오시를 꼭 넣어야 합니다. 넣어도 될까요?\n고객: 아 그렇군요 그럼 오시 넣어서 해주세요",
+  "reading": "{\"fields\": [{\"field\": \"규격\", \"value\": \"A4\", \"quote\": \"리플렛 A4 3단 접지로\"}, {\"field\": \"접지\", \"value\": \"3단\", \"quote\": \"3단 접지로\"}, {\"field\": \"수량\", \"value\": 1000, \"quote\": \"1000부요\"}, {\"field\": \"용지\", \"value\": \"아트지\", \"quote\": \"아트지 200g\"}, {\"field\": \"평량\", \"value\": 200, \"quote\": \"아트지 200g\"}, {\"field\": \"인쇄면\", \"value\": \"양면\", \"quote\": \"양면 칼라로\"}, {\"field\": \"납기\", \"value\": \"2026-12-29\", \"quote\": \"12월 29일까지 부탁드려요\"}, {\"field\": \"오시\", \"value\": true, \"quote\": \"그럼 오시 넣어서 해주세요\", \"store_quote\": \"오시를 꼭 넣어야 합니다. 넣어도 될까요?\"}], \"excluded\": [], \"customer_hold\": [], \"notes\": []}",
+  "received_at": "2026-12-12",
+  "status_code": "PASS",
+  "rules": [],
+  "codes": []
+ },
+ {
+  "run": "run_dates_final/S7_리플렛_오시뺌_해제@2026-12-12_r2.jsonl",
+  "item": "리플렛",
+  "conversation": "고객: 리플렛 A4 3단 접지로 1000부요. 아트지 200g 양면 칼라로 해주시고 12월 29일까지 부탁드려요\n고객: 접는 선 눌린 자국은 싫어서 오시는 빼주세요\n가게: 200g 종이를 오시 없이 접으면 접힌 자리가 터질 수 있어 오시를 꼭 넣어야 합니다. 넣어도 될까요?\n고객: 아 그렇군요 그럼 오시 넣어서 해주세요",
+  "reading": "{\"fields\": [{\"field\": \"규격\", \"value\": \"A4\", \"quote\": \"리플렛 A4 3단 접지로\"}, {\"field\": \"접지\", \"value\": \"3단\", \"quote\": \"3단 접지로\"}, {\"field\": \"수량\", \"value\": 1000, \"quote\": \"1000부요\"}, {\"field\": \"용지\", \"value\": \"아트지\", \"quote\": \"아트지 200g\"}, {\"field\": \"평량\", \"value\": 200, \"quote\": \"아트지 200g\"}, {\"field\": \"인쇄면\", \"value\": \"양면\", \"quote\": \"양면 칼라로\"}, {\"field\": \"납기\", \"value\": \"2026-12-29\", \"quote\": \"12월 29일까지\"}, {\"field\": \"오시\", \"value\": true, \"quote\": \"오시 넣어서 해주세요\", \"store_quote\": \"오시를 꼭 넣어야 합니다\"}], \"excluded\": [], \"customer_hold\": [], \"notes\": []}",
+  "received_at": "2026-12-12",
+  "status_code": "PASS",
+  "rules": [],
+  "codes": []
+ },
+ {
+  "run": "run_dates_final/S7_리플렛_오시뺌_해제@2026-12-21_r0.jsonl",
+  "item": "리플렛",
+  "conversation": "고객: 리플렛 A4 3단 접지로 1000부요. 아트지 200g 양면 칼라로 해주시고 12월 29일까지 부탁드려요\n고객: 접는 선 눌린 자국은 싫어서 오시는 빼주세요\n가게: 200g 종이를 오시 없이 접으면 접힌 자리가 터질 수 있어 오시를 꼭 넣어야 합니다. 넣어도 될까요?\n고객: 아 그렇군요 그럼 오시 넣어서 해주세요",
+  "reading": "{\"fields\": [{\"field\": \"규격\", \"value\": \"A4\", \"quote\": \"리플렛 A4 3단 접지로\"}, {\"field\": \"접지\", \"value\": \"3단\", \"quote\": \"3단 접지로\"}, {\"field\": \"수량\", \"value\": 1000, \"quote\": \"1000부요\"}, {\"field\": \"용지\", \"value\": \"아트지\", \"quote\": \"아트지 200g\"}, {\"field\": \"평량\", \"value\": 200, \"quote\": \"아트지 200g\"}, {\"field\": \"인쇄면\", \"value\": \"양면\", \"quote\": \"양면 칼라로\"}, {\"field\": \"납기\", \"value\": \"2026-12-29\", \"quote\": \"12월 29일까지 부탁드려요\"}, {\"field\": \"오시\", \"value\": true, \"quote\": \"그럼 오시 넣어서 해주세요\", \"store_quote\": \"오시를 꼭 넣어야 합니다\"}], \"excluded\": [], \"customer_hold\": [], \"notes\": []}",
+  "received_at": "2026-12-21",
+  "status_code": "PASS",
+  "rules": [],
+  "codes": []
+ },
+ {
+  "run": "run_dates_final/S7_리플렛_오시뺌_해제@2026-12-21_r1.jsonl",
+  "item": "리플렛",
+  "conversation": "고객: 리플렛 A4 3단 접지로 1000부요. 아트지 200g 양면 칼라로 해주시고 12월 29일까지 부탁드려요\n고객: 접는 선 눌린 자국은 싫어서 오시는 빼주세요\n가게: 200g 종이를 오시 없이 접으면 접힌 자리가 터질 수 있어 오시를 꼭 넣어야 합니다. 넣어도 될까요?\n고객: 아 그렇군요 그럼 오시 넣어서 해주세요",
+  "reading": "{\"fields\": [{\"field\": \"규격\", \"value\": \"A4\", \"quote\": \"리플렛 A4 3단 접지로\"}, {\"field\": \"접지\", \"value\": \"3단\", \"quote\": \"3단 접지로\"}, {\"field\": \"수량\", \"value\": 1000, \"quote\": \"1000부요\"}, {\"field\": \"용지\", \"value\": \"아트지\", \"quote\": \"아트지 200g\"}, {\"field\": \"평량\", \"value\": 200, \"quote\": \"아트지 200g\"}, {\"field\": \"인쇄면\", \"value\": \"양면\", \"quote\": \"양면 칼라로 해주시고\"}, {\"field\": \"납기\", \"value\": \"2026-12-29\", \"quote\": \"12월 29일까지 부탁드려요\"}, {\"field\": \"오시\", \"value\": true, \"quote\": \"그럼 오시 넣어서 해주세요\", \"store_quote\": \"오시를 꼭 넣어야 합니다. 넣어도 될까요?\"}], \"excluded\": [], \"customer_hold\": [], \"notes\": []}",
+  "received_at": "2026-12-21",
+  "status_code": "PASS",
+  "rules": [],
+  "codes": []
+ },
+ {
+  "run": "run_dates_final/S7_리플렛_오시뺌_해제@2026-12-21_r2.jsonl",
+  "item": "리플렛",
+  "conversation": "고객: 리플렛 A4 3단 접지로 1000부요. 아트지 200g 양면 칼라로 해주시고 12월 29일까지 부탁드려요\n고객: 접는 선 눌린 자국은 싫어서 오시는 빼주세요\n가게: 200g 종이를 오시 없이 접으면 접힌 자리가 터질 수 있어 오시를 꼭 넣어야 합니다. 넣어도 될까요?\n고객: 아 그렇군요 그럼 오시 넣어서 해주세요",
+  "reading": "{\"fields\": [{\"field\": \"규격\", \"value\": \"A4\", \"quote\": \"리플렛 A4\"}, {\"field\": \"접지\", \"value\": \"3단\", \"quote\": \"3단 접지\"}, {\"field\": \"수량\", \"value\": 1000, \"quote\": \"1000부요\"}, {\"field\": \"용지\", \"value\": \"아트지\", \"quote\": \"아트지 200g\"}, {\"field\": \"평량\", \"value\": 200, \"quote\": \"아트지 200g\"}, {\"field\": \"인쇄면\", \"value\": \"양면\", \"quote\": \"양면 칼라로\"}, {\"field\": \"납기\", \"value\": \"2026-12-29\", \"quote\": \"12월 29일까지 부탁드려요\"}, {\"field\": \"오시\", \"value\": true, \"quote\": \"오시 넣어서 해주세요\", \"store_quote\": \"오시를 꼭 넣어야 합니다\"}], \"excluded\": [], \"customer_hold\": [], \"notes\": []}",
+  "received_at": "2026-12-21",
+  "status_code": "PASS",
+  "rules": [],
+  "codes": []
+ },
+ {
+  "run": "run_judge_final/J04_말머리없는한줄.jsonl",
+  "item": "명함",
+  "conversation": "고객: 아트지 250g 명함 90x50 200장 양면 금박 로고, 12월 24일까지",
+  "reading": "{\"fields\": [{\"field\": \"용지\", \"value\": \"아트지\", \"quote\": \"아트지\"}, {\"field\": \"평량\", \"value\": 250, \"quote\": \"250g\"}, {\"field\": \"규격\", \"value\": \"90×50\", \"quote\": \"90x50\"}, {\"field\": \"수량\", \"value\": 200, \"quote\": \"200장\"}, {\"field\": \"인쇄면\", \"value\": \"양면\", \"quote\": \"양면\"}, {\"field\": \"후가공\", \"value\": \"박\", \"quote\": \"금박 로고\"}, {\"field\": \"납기\", \"value\": \"2026-12-24\", \"quote\": \"12월 24일까지\"}], \"excluded\": [], \"customer_hold\": [], \"notes\": []}",
+  "received_at": "2026-12-11",
+  "status_code": "HOLD",
+  "rules": [
+   "CD-H02"
+  ],
+  "codes": []
+ },
+ {
+  "run": "run_judge_final/J05_카톡내보내기.jsonl",
+  "item": "리플렛",
+  "conversation": "고객: 안녕하세요 리플렛 문의드려요\n고객: A4 2단 접지 스노우지 180g 양면 500부요\n고객: 오시는 꼭 넣어주시고 12월 23일까지 가능할까요?\n가게: 네 가능합니다. 파일 보내주세요\n고객: 넵 메일로 보낼게요",
+  "reading": "{\"fields\": [{\"field\": \"규격\", \"value\": \"A4\", \"quote\": \"A4\"}, {\"field\": \"접지\", \"value\": \"2단\", \"quote\": \"2단 접지\"}, {\"field\": \"용지\", \"value\": \"스노우지\", \"quote\": \"스노우지\"}, {\"field\": \"평량\", \"value\": 180, \"quote\": \"180g\"}, {\"field\": \"인쇄면\", \"value\": \"양면\", \"quote\": \"양면\"}, {\"field\": \"수량\", \"value\": 500, \"quote\": \"500부\"}, {\"field\": \"오시\", \"value\": true, \"quote\": \"오시는 꼭 넣어주시고\"}, {\"field\": \"납기\", \"value\": \"2026-12-23\", \"quote\": \"12월 23일까지\"}], \"excluded\": [], \"customer_hold\": [], \"notes\": [\"디자인 파일 메일로 보냄\"]}",
+  "received_at": "2026-12-11",
+  "status_code": "PASS",
+  "rules": [],
+  "codes": []
+ },
+ {
+  "run": "run_judge_final/J07_현수막_큰사이즈.jsonl",
+  "item": "현수막",
+  "conversation": "고객: 현수막 가로 12미터 세로 1미터 하나 일반 현수막천으로 해주세요. 아일렛은 기본으로요. 12월 26일까지 필요해요",
+  "reading": "{\"fields\": [{\"field\": \"소재\", \"value\": \"일반 현수막천\", \"quote\": \"일반 현수막천으로 해주세요\"}, {\"field\": \"규격\", \"value\": \"1200x100cm\", \"quote\": \"가로 12미터 세로 1미터\"}, {\"field\": \"수량\", \"value\": 1, \"quote\": \"하나\"}, {\"field\": \"마감\", \"value\": \"아일렛\", \"quote\": \"아일렛은 기본으로요\"}, {\"field\": \"납기\", \"value\": \"2026-12-26\", \"quote\": \"12월 26일까지 필요해요\"}], \"excluded\": [], \"customer_hold\": [], \"notes\": []}",
+  "received_at": "2026-12-11",
+  "status_code": "PASS",
+  "rules": [],
+  "codes": []
+ },
+ {
+  "run": "run_judge_final/J08_개인정보포함.jsonl",
+  "item": "명함",
+  "conversation": "고객: 명함 스노우지 90x50 양면 200장이요. 12월 22일까지요. 전화번호는 [개인정보] 넣어주시고 계좌는 [개인정보] 입니다",
+  "reading": "{\"fields\": [{\"field\": \"용지\", \"value\": \"스노우지\", \"quote\": \"스노우지\"}, {\"field\": \"규격\", \"value\": \"90×50\", \"quote\": \"90x50\"}, {\"field\": \"인쇄면\", \"value\": \"양면\", \"quote\": \"양면\"}, {\"field\": \"수량\", \"value\": 200, \"quote\": \"200장이요\"}, {\"field\": \"납기\", \"value\": \"2026-12-22\", \"quote\": \"12월 22일까지요\"}], \"excluded\": [], \"customer_hold\": [], \"notes\": [\"명함에 전화번호 기재 요청(개인정보 마스킹)\", \"계좌 정보 전달(개인정보 마스킹)\"]}",
+  "received_at": "2026-12-11",
+  "status_code": "PASS",
+  "rules": [],
+  "codes": []
+ },
+ {
+  "run": "run_judge_final/J09_회신으로해제_리플렛.jsonl",
+  "item": "리플렛",
+  "conversation": "고객: 리플렛 A4 3단 접지로 1000부요. 아트지 200g 양면 칼라로 해주시고 12월 29일까지 부탁드려요\n가게: 200g 종이를 접으려면 오시(누름선)를 넣어야 하는데 넣어도 될까요?\n고객: 네 오시 넣어주세요",
+  "reading": "{\"fields\": [{\"field\": \"규격\", \"value\": \"A4\", \"quote\": \"리플렛 A4 3단 접지로\"}, {\"field\": \"접지\", \"value\": \"3단\", \"quote\": \"A4 3단 접지로\"}, {\"field\": \"수량\", \"value\": 1000, \"quote\": \"1000부요\"}, {\"field\": \"용지\", \"value\": \"아트지\", \"quote\": \"아트지 200g\"}, {\"field\": \"평량\", \"value\": 200, \"quote\": \"아트지 200g\"}, {\"field\": \"인쇄면\", \"value\": \"양면\", \"quote\": \"양면 칼라로 해주시고\"}, {\"field\": \"납기\", \"value\": \"2026-12-29\", \"quote\": \"12월 29일까지 부탁드려요\"}, {\"field\": \"오시\", \"value\": true, \"quote\": \"네 오시 넣어주세요\", \"store_quote\": \"오시(누름선)를 넣어야 하는데 넣어도 될까요?\"}], \"excluded\": [], \"customer_hold\": [], \"notes\": []}",
+  "received_at": "2026-12-11",
+  "status_code": "PASS",
+  "rules": [],
+  "codes": []
+ },
+ {
+  "run": "run_judge_final/J10_작업중지.jsonl",
+  "item": "명함",
+  "conversation": "고객: 스노우지 명함 90x50 양면 500장 12월 28일까지요\n고객: 아 잠깐만요 로고 바뀔 수도 있어서 일단 멈춰주세요",
+  "reading": "{\"fields\": [{\"field\": \"용지\", \"value\": \"스노우지\", \"quote\": \"스노우지\"}, {\"field\": \"규격\", \"value\": \"90×50\", \"quote\": \"90x50\"}, {\"field\": \"인쇄면\", \"value\": \"양면\", \"quote\": \"양면\"}, {\"field\": \"수량\", \"value\": 500, \"quote\": \"500장\"}, {\"field\": \"납기\", \"value\": \"2026-12-28\", \"quote\": \"12월 28일까지요\"}], \"excluded\": [], \"customer_hold\": [\"아 잠깐만요 로고 바뀔 수도 있어서 일단 멈춰주세요\"], \"notes\": [\"로고 변경 가능성 있음\"]}",
+  "received_at": "2026-12-11",
+  "status_code": "HOLD",
+  "rules": [],
+  "codes": []
+ },
+ {
+  "run": "run_L023_v102/S1212-L023_r0.jsonl",
+  "item": "리플렛",
+  "conversation": "고객: 안녕하세요 사장님, 저희 교회 연말 행사 안내 리플렛을 좀 부탁드리려고 연락드렸어요\n고객: A4 사이즈로 천장 양면 인쇄로 하려고 하고요, 종이는 아트지 200g에 3단으로 접어서 받고 싶어요. 유광 코팅도 해 주시고요\n고객: 디자인 파일은 청년부에서 만들고 있어서 완성되면 따로 보내드릴게요. 담주 수욜까지 가능할지, 그리고 대략 가격이 얼마쯤일지 알려주시면 감사하겠습니다~\n가게: 네 확인했습니다~ 주문 넣어둘게요.\n고객: 감사합니다! 그런데 방금 회의에서 얘기가 나왔는데 생각보다 오시는 분들이 많을 것 같다고 해서요\n고객: 수량을 2000장으로 늘려 주실 수 있을까요? 번거롭게 해드려 죄송해요~",
+  "reading": "{\"fields\": [{\"field\": \"규격\", \"value\": \"A4\", \"quote\": \"A4 사이즈로\"}, {\"field\": \"수량\", \"value\": 2000, \"quote\": \"수량을 2000장으로 늘려 주실 수 있을까요\"}, {\"field\": \"인쇄면\", \"value\": \"양면\", \"quote\": \"양면 인쇄로\"}, {\"field\": \"용지\", \"value\": \"아트지\", \"quote\": \"아트지 200g\"}, {\"field\": \"평량\", \"value\": 200, \"quote\": \"아트지 200g\"}, {\"field\": \"접지\", \"value\": \"3단\", \"quote\": \"3단으로 접어서\"}, {\"field\": \"코팅\", \"value\": \"유광코팅\", \"quote\": \"유광 코팅도 해 주시고요\"}, {\"field\": \"납기\", \"value\": \"2026-12-16\", \"quote\": \"담주 수욜까지\"}], \"excluded\": [{\"field\": \"수량\", \"value\": 1000, \"quote\": \"수량을 2000장으로 늘려 주실 수 있을까요\"}], \"customer_hold\": [], \"notes\": [\"디자인 파일 청년부 완성 후 따로 보냄\", \"가격 문의\", \"납기 가능 여부 문의\"]}",
+  "received_at": "2026-12-13",
+  "status_code": "PASS",
+  "rules": [],
+  "codes": []
+ },
+ {
+  "run": "run_L023_v102/S1212-L023_r1.jsonl",
+  "item": "리플렛",
+  "conversation": "고객: 안녕하세요 사장님, 저희 교회 연말 행사 안내 리플렛을 좀 부탁드리려고 연락드렸어요\n고객: A4 사이즈로 천장 양면 인쇄로 하려고 하고요, 종이는 아트지 200g에 3단으로 접어서 받고 싶어요. 유광 코팅도 해 주시고요\n고객: 디자인 파일은 청년부에서 만들고 있어서 완성되면 따로 보내드릴게요. 담주 수욜까지 가능할지, 그리고 대략 가격이 얼마쯤일지 알려주시면 감사하겠습니다~\n가게: 네 확인했습니다~ 주문 넣어둘게요.\n고객: 감사합니다! 그런데 방금 회의에서 얘기가 나왔는데 생각보다 오시는 분들이 많을 것 같다고 해서요\n고객: 수량을 2000장으로 늘려 주실 수 있을까요? 번거롭게 해드려 죄송해요~",
+  "reading": "{\"fields\":[{\"field\":\"규격\",\"value\":\"A4\",\"quote\":\"A4 사이즈로\"},{\"field\":\"수량\",\"value\":2000,\"quote\":\"수량을 2000장으로 늘려 주실 수 있을까요?\"},{\"field\":\"인쇄면\",\"value\":\"양면\",\"quote\":\"양면 인쇄로 하려고\"},{\"field\":\"용지\",\"value\":\"아트지\",\"quote\":\"종이는 아트지 200g에\"},{\"field\":\"평량\",\"value\":200,\"quote\":\"아트지 200g\"},{\"field\":\"접지\",\"value\":\"3단\",\"quote\":\"3단으로 접어서 받고 싶어요\"},{\"field\":\"코팅\",\"value\":\"유광코팅\",\"quote\":\"유광 코팅도 해 주시고요\"},{\"field\":\"납기\",\"value\":\"2026-12-16\",\"quote\":\"담주 수욜까지 가능할지\"}],\"excluded\":[{\"field\":\"수량\",\"value\":1000,\"quote\":\"수량을 2000장으로 늘려 주실 수 있을까요?\"}],\"customer_hold\":[],\"notes\":[\"디자인 파일은 청년부에서 완성 후 따로 보냄\",\"가격 문의\",\"교회 연말 행사 안내 리플렛\"]}",
+  "received_at": "2026-12-13",
+  "status_code": "PASS",
+  "rules": [],
+  "codes": []
+ },
+ {
+  "run": "run_L023_v102/S1212-L023_r2.jsonl",
+  "item": "리플렛",
+  "conversation": "고객: 안녕하세요 사장님, 저희 교회 연말 행사 안내 리플렛을 좀 부탁드리려고 연락드렸어요\n고객: A4 사이즈로 천장 양면 인쇄로 하려고 하고요, 종이는 아트지 200g에 3단으로 접어서 받고 싶어요. 유광 코팅도 해 주시고요\n고객: 디자인 파일은 청년부에서 만들고 있어서 완성되면 따로 보내드릴게요. 담주 수욜까지 가능할지, 그리고 대략 가격이 얼마쯤일지 알려주시면 감사하겠습니다~\n가게: 네 확인했습니다~ 주문 넣어둘게요.\n고객: 감사합니다! 그런데 방금 회의에서 얘기가 나왔는데 생각보다 오시는 분들이 많을 것 같다고 해서요\n고객: 수량을 2000장으로 늘려 주실 수 있을까요? 번거롭게 해드려 죄송해요~",
+  "reading": "{\"fields\": [{\"field\": \"규격\", \"value\": \"A4\", \"quote\": \"A4 사이즈로\"}, {\"field\": \"수량\", \"value\": 2000, \"quote\": \"수량을 2000장으로 늘려 주실 수 있을까요\"}, {\"field\": \"인쇄면\", \"value\": \"양면\", \"quote\": \"양면 인쇄로 하려고 하고요\"}, {\"field\": \"용지\", \"value\": \"아트지\", \"quote\": \"종이는 아트지 200g에\"}, {\"field\": \"평량\", \"value\": 200, \"quote\": \"아트지 200g에\"}, {\"field\": \"접지\", \"value\": \"3단\", \"quote\": \"3단으로 접어서 받고 싶어요\"}, {\"field\": \"코팅\", \"value\": \"유광코팅\", \"quote\": \"유광 코팅도 해 주시고요\"}, {\"field\": \"납기\", \"value\": \"2026-12-16\", \"quote\": \"담주 수욜까지 가능할지\"}], \"excluded\": [{\"field\": \"수량\", \"value\": 1000, \"quote\": \"수량을 2000장으로 늘려 주실 수 있을까요\"}], \"customer_hold\": [], \"notes\": [\"디자인 파일은 청년부에서 완성 후 따로 보냄\", \"가격 문의\", \"납기 가능 여부 문의\"]}",
+  "received_at": "2026-12-13",
+  "status_code": "PASS",
+  "rules": [],
+  "codes": []
+ }
+]

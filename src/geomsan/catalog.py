@@ -300,16 +300,16 @@ def normalize_value(item: str, key: str, raw: Any) -> tuple[Any, str | None]:
     typ = spec.get("type")
     if key == "deadline":
         v = parse_date(raw)
-        return (v, None) if v else (None, "납기는 YYYY-MM-DD 형식으로 넣어 주세요.")
+        return (v, None) if v else (None, "납기 형식이 YYYY-MM-DD가 아닙니다.")
     if key in ("quantity", "weight_g", "hole_count"):
         v = parse_int(raw)
-        return (v, None) if v and v > 0 else (None, f"{field_label(item, key)}은(는) 양의 정수로 넣어 주세요.")
+        return (v, None) if v and v > 0 else (None, f"{field_label(item, key)} 값이 양의 정수가 아닙니다.")
     if typ == "flag":
         v = parse_bool(raw)
-        return (v, None) if v is not None else (None, f"{field_label(item, key)}은(는) true/false로 넣어 주세요.")
+        return (v, None) if v is not None else (None, f"{field_label(item, key)} 값이 true/false가 아닙니다.")
     if typ == "dims" or (item == "banner" and key == "size"):
         v = parse_dims(raw)
-        return (v, None) if v else (None, "현수막 크기는 단위를 붙여 '500x90cm'처럼 넣어 주세요.")
+        return (v, None) if v else (None, "현수막 크기 형식이 '500x90cm'(가로x세로, 단위 포함)가 아닙니다.")
     if item == "card" and key == "size":
         v = match_enum(item, key, raw)
         if v:
@@ -320,13 +320,13 @@ def normalize_value(item: str, key: str, raw: Any) -> tuple[Any, str | None]:
                 if val.get("dims_mm") == d:
                     return val["value"], None
             return f"{d[0]}×{d[1]}", None
-        return None, "명함 규격은 '90x50'처럼 mm 숫자로 넣어 주세요."
+        return None, "명함 규격 형식이 '90x50'(mm 숫자)이 아닙니다."
     if typ in ("enum", "multi") or "values" in spec:
         v = match_enum(item, key, raw)
         if v:
             return v, None
         allowed = ", ".join(all_aliases(item, key).keys())
-        return None, f"{field_label(item, key)} 값 '{raw}'은(는) 표준값이 아닙니다. 다음 중에서 고르세요: {allowed}"
+        return None, f"{field_label(item, key)} 값이 표준값이 아닙니다. 표준값: {allowed}"
     return raw, None
 
 
@@ -348,6 +348,6 @@ def form(item: str) -> dict:
         elif item == "banner" and key == "size":
             entry["형식"] = "가로x세로 단위 포함 (예: 500x90cm)"
         if spec.get("type") == "multi":
-            entry["여러 값"] = "값마다 항목을 따로 적는다"
+            entry["여러 값"] = "값 하나당 fields 항목 하나"
         out.append(entry)
     return {"품목": p["label"], "필드": out}
