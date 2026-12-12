@@ -1,0 +1,1071 @@
+{
+  "item": "leaflet",
+  "label": "리플렛·전단",
+  "version": 1,
+  "item_aliases": [
+    "리플렛",
+    "리플릿",
+    "리플렛트",
+    "전단지",
+    "전단",
+    "찌라시",
+    "접지물",
+    "팜플렛",
+    "팸플릿",
+    "팜플랫"
+  ],
+  "fields": {
+    "leaflet_product": {
+      "label": "인쇄 상품",
+      "type": "enum",
+      "values": [
+        {
+          "value": "디지털",
+          "aliases": [
+            "디지털 리플렛",
+            "디지털 인쇄"
+          ]
+        },
+        {
+          "value": "옵셋",
+          "aliases": [
+            "옵셋 리플렛",
+            "옵셋 인쇄",
+            "오프셋 인쇄"
+          ]
+        }
+      ]
+    },
+    "size": {
+      "label": "규격",
+      "type": "enum",
+      "required": true,
+      "question": "규격을 알려 주세요(A4, A5, B5 등). 4절·8절이면 A·B 규격 이름(B3, B4 등)으로 알려 주세요.",
+      "values": [
+        {
+          "value": "A3",
+          "aliases": [
+            "A3",
+            "a3"
+          ],
+          "standard_dims_mm": [
+            297,
+            420
+          ]
+        },
+        {
+          "value": "A4",
+          "aliases": [
+            "A4",
+            "a4",
+            "에이포"
+          ],
+          "standard_dims_mm": [
+            210,
+            297
+          ]
+        },
+        {
+          "value": "A5",
+          "aliases": [
+            "A5",
+            "a5"
+          ],
+          "standard_dims_mm": [
+            148,
+            210
+          ]
+        },
+        {
+          "value": "A6",
+          "aliases": [
+            "A6",
+            "a6"
+          ],
+          "standard_dims_mm": [
+            105,
+            148
+          ]
+        },
+        {
+          "value": "B3",
+          "aliases": [
+            "B3",
+            "b3",
+            "B3(4절)"
+          ],
+          "standard_dims_mm": [
+            364,
+            515
+          ]
+        },
+        {
+          "value": "B4",
+          "aliases": [
+            "B4",
+            "b4",
+            "B4(8절)"
+          ],
+          "standard_dims_mm": [
+            257,
+            364
+          ]
+        },
+        {
+          "value": "B5",
+          "aliases": [
+            "B5",
+            "b5"
+          ],
+          "standard_dims_mm": [
+            182,
+            257
+          ]
+        },
+        {
+          "value": "B6",
+          "aliases": [
+            "B6",
+            "b6"
+          ],
+          "standard_dims_mm": [
+            128,
+            182
+          ]
+        }
+      ]
+    },
+    "size_basis": {
+      "label": "규격 기준",
+      "type": "enum",
+      "values": [
+        {
+          "value": "펼침",
+          "aliases": [
+            "펼친",
+            "펼쳤을",
+            "펼치면",
+            "펼침",
+            "접기 전",
+            "펴서",
+            "펴면",
+            "편 크기",
+            "펴지는",
+            "펼쳐서",
+            "풀면"
+          ]
+        },
+        {
+          "value": "접힘",
+          "aliases": [
+            "접은 상태",
+            "접었을 때",
+            "접은 뒤",
+            "접힌 상태",
+            "접은 크기",
+            "접힌 크기",
+            "접고 나서",
+            "접으면"
+          ]
+        }
+      ]
+    },
+    "quantity": {
+      "label": "수량",
+      "type": "quantity",
+      "required": true,
+      "unit_label": "매",
+      "question": "몇 장 필요하신가요?",
+      "units": {
+        "장": 1,
+        "매": 1,
+        "부": 1,
+        "개": 1,
+        "연": null
+      },
+      "unit_question": "말씀하신 수량 \"{quote}\"의 낱장 수를 알려 주시겠어요?"
+    },
+    "paper": {
+      "label": "용지",
+      "type": "enum",
+      "required": true,
+      "question": "용지를 정해 주세요(아트지, 스노우지, 모조지 등).",
+      "values": [
+        {
+          "value": "아트지",
+          "aliases": [
+            "아트지",
+            "아트"
+          ]
+        },
+        {
+          "value": "스노우지",
+          "aliases": [
+            "스노우지",
+            "스노우",
+            "스노우화이트"
+          ]
+        },
+        {
+          "value": "모조지",
+          "aliases": [
+            "모조지",
+            "백모조",
+            "모조"
+          ]
+        },
+        {
+          "value": "랑데뷰",
+          "aliases": [
+            "랑데뷰"
+          ]
+        },
+        {
+          "value": "몽블랑",
+          "aliases": [
+            "몽블랑"
+          ]
+        }
+      ]
+    },
+    "weight_g": {
+      "label": "평량",
+      "type": "weight",
+      "unit_label": "g",
+      "after_field": "paper",
+      "required": true,
+      "question": "용지 두께(평량)는 몇 g으로 할까요?"
+    },
+    "sides": {
+      "label": "인쇄면",
+      "type": "enum",
+      "required": true,
+      "question": "앞면만 인쇄할까요, 앞뒤 양면 인쇄할까요?",
+      "values": [
+        {
+          "value": "양면",
+          "aliases": [
+            "양면",
+            "앞뒤",
+            "앞 뒤",
+            "앞뒷면",
+            "뒷면도",
+            "양쪽 인쇄",
+            "양쪽 다 인쇄",
+            "양쪽면"
+          ]
+        },
+        {
+          "value": "단면",
+          "aliases": [
+            "단면",
+            "한면",
+            "한 면",
+            "한 면만",
+            "한면만",
+            "앞면만",
+            "한쪽만",
+            "한 쪽만",
+            "한쪽 인쇄",
+            "한 쪽 인쇄",
+            "앞쪽만",
+            "앞에만",
+            "뒷면은 비워",
+            "뒷면 없이"
+          ]
+        }
+      ],
+      "options": [
+        {
+          "label": "단면(앞면만)",
+          "set": {
+            "sides": "단면"
+          }
+        },
+        {
+          "label": "양면(앞뒤)",
+          "set": {
+            "sides": "양면"
+          }
+        }
+      ]
+    },
+    "folding": {
+      "label": "접지",
+      "type": "enum",
+      "values": [
+        {
+          "value": "2단",
+          "aliases": [
+            "반접지",
+            "반 접지",
+            "반접",
+            "반 접",
+            "반으로 접",
+            "2단 접지",
+            "2단접지",
+            "2단",
+            "한 번 접",
+            "두 칸으로 접",
+            "2칸으로 접"
+          ]
+        },
+        {
+          "value": "3단",
+          "aliases": [
+            "3단 접지",
+            "3단접지",
+            "3단",
+            "삼단",
+            "두 번 접어 3면",
+            "말아접",
+            "말아 접",
+            "세 칸으로 접",
+            "3칸으로 접",
+            "세칸으로 접"
+          ]
+        },
+        {
+          "value": "4단",
+          "aliases": [
+            "4단 접지",
+            "4단접지",
+            "사단 접지",
+            "사단접지"
+          ]
+        },
+        {
+          "value": "Z접지",
+          "aliases": [
+            "Z접지",
+            "z접지",
+            "지그재그 3단",
+            "3단 병풍접지",
+            "3단 병풍 접지",
+            "병풍 3단"
+          ]
+        },
+        {
+          "value": "대문접지",
+          "aliases": [
+            "대문접지",
+            "대문 접지",
+            "대문접기",
+            "대문"
+          ]
+        }
+      ],
+      "fallback": {
+        "value": "방식 미정",
+        "pattern": "(?:\\d+\\s*단\\s*)?접지(?:할|해서|해|로)?|접어서|접어\\s*주"
+      },
+      "confirm": {
+        "value": "방식 미정",
+        "question": "요청하신 접지 방식(예: 3단, 4단)을 알려 주세요."
+      },
+      "none_value": "없음",
+      "none_aliases": [
+        "접지 없이",
+        "안 접",
+        "접지 말고",
+        "접지는 안",
+        "낱장으로"
+      ]
+    },
+    "crease": {
+      "label": "오시(누름선)",
+      "type": "flag",
+      "aliases": [
+        "오시",
+        "누름선",
+        "누름 선"
+      ],
+      "false_aliases": [
+        "오시 미포함",
+        "오시 미선택",
+        "오시 불필요",
+        "오시은 미포함",
+        "오시은 미선택",
+        "오시은 불필요",
+        "오시는 미포함",
+        "오시는 미선택",
+        "오시는 불필요",
+        "누름선 미포함",
+        "누름선 미선택",
+        "누름선 불필요",
+        "누름선은 미포함",
+        "누름선은 미선택",
+        "누름선은 불필요",
+        "누름선는 미포함",
+        "누름선는 미선택",
+        "누름선는 불필요",
+        "누름 선 미포함",
+        "누름 선 미선택",
+        "누름 선 불필요",
+        "누름 선은 미포함",
+        "누름 선은 미선택",
+        "누름 선은 불필요",
+        "누름 선는 미포함",
+        "누름 선는 미선택",
+        "누름 선는 불필요"
+      ],
+      "display_true": "오시 넣음",
+      "display_false": "오시 없음"
+    },
+    "coating": {
+      "label": "코팅",
+      "type": "enum",
+      "values": [
+        {
+          "value": "무광코팅",
+          "aliases": [
+            "무광코팅",
+            "무광 코팅"
+          ]
+        },
+        {
+          "value": "유광코팅",
+          "aliases": [
+            "유광코팅",
+            "유광 코팅"
+          ]
+        },
+        {
+          "value": "코팅 지정",
+          "aliases": [
+            "표지 코팅",
+            "표지에 코팅",
+            "안쪽면 코팅",
+            "안쪽 면 코팅",
+            "안쪽면에 코팅",
+            "코팅 추가",
+            "단면 코팅",
+            "양면 코팅",
+            "코팅 단면",
+            "코팅 양면",
+            "코팅은 단면",
+            "코팅은 양면",
+            "코팅을 단면",
+            "코팅을 양면",
+            "코팅 요청",
+            "코팅은 안쪽면",
+            "코팅은 안쪽 면",
+            "코팅을 안쪽면",
+            "코팅해",
+            "코팅 해",
+            "코팅해서",
+            "코팅 해서",
+            "코팅 넣",
+            "코팅도 넣",
+            "코팅으로",
+            "코팅 부탁",
+            "코팅도",
+            "코팅",
+            "라미네이팅",
+            "라미네이션"
+          ]
+        }
+      ],
+      "none_value": "없음",
+      "none_aliases": [
+        "코팅 없이",
+        "코팅 안",
+        "코팅은 안",
+        "코팅 빼",
+        "코팅은 빼",
+        "노코팅",
+        "코팅 x",
+        "코팅X",
+        "라미네이팅 없이",
+        "라미네이션 없이"
+      ]
+    },
+    "coating_side": {
+      "label": "코팅 적용 면",
+      "type": "enum",
+      "match_value": false,
+      "values": [
+        {
+          "value": "표지 단면",
+          "aliases": [
+            "단면 코팅",
+            "단면 무광코팅",
+            "단면 유광코팅",
+            "단면 표지 코팅",
+            "표지 코팅",
+            "표지에 코팅",
+            "코팅 단면",
+            "코팅은 단면",
+            "코팅을 단면",
+            "표지 라미네이팅",
+            "표지 라미네이션",
+            "단면 라미네이팅",
+            "단면 라미네이션"
+          ]
+        },
+        {
+          "value": "양면",
+          "aliases": [
+            "양면 코팅",
+            "양면 무광코팅",
+            "양면 유광코팅",
+            "코팅 양면",
+            "코팅은 양면",
+            "코팅을 양면",
+            "양면 라미네이팅",
+            "양면 라미네이션"
+          ]
+        },
+        {
+          "value": "안쪽면",
+          "aliases": [
+            "안쪽면 코팅",
+            "안쪽 면 코팅",
+            "안쪽면에 코팅",
+            "코팅은 안쪽면",
+            "코팅은 안쪽 면",
+            "코팅을 안쪽면",
+            "안쪽면 라미네이팅",
+            "안쪽 면 라미네이팅",
+            "안쪽면 라미네이션",
+            "안쪽 면 라미네이션"
+          ]
+        }
+      ]
+    },
+    "deadline": {
+      "label": "납기",
+      "type": "date",
+      "required": true,
+      "question": "언제까지 받으셔야 하는지 날짜를 알려 주세요.",
+      "unit_question": "말씀하신 납기 \"{quote}\"의 정확한 날짜(몇 월 며칠)를 알려 주시겠어요?"
+    },
+    "receive": {
+      "label": "수령 방법",
+      "type": "enum",
+      "values": [
+        {
+          "value": "방문 수령",
+          "aliases": [
+            "찾으러",
+            "가지러",
+            "픽업",
+            "방문 수령",
+            "직접 받",
+            "매장에서 받",
+            "들를게"
+          ]
+        },
+        {
+          "value": "택배",
+          "aliases": [
+            "택배",
+            "배송",
+            "보내주",
+            "부쳐"
+          ]
+        },
+        {
+          "value": "퀵",
+          "aliases": [
+            "퀵"
+          ]
+        }
+      ]
+    }
+  },
+  "triggers": [
+    {
+      "id": "past_reference",
+      "pattern": "저번(?:처럼|이랑|과|하고|에 한|에 했던| 거)|지난번(?:처럼|이랑|과|하고|에 한|에 했던| 거)|전에 (?:한|했던) (?:거|것)|(?:저번|지난번|예전|이전|전에|원래)[^.!?\\n]{0,8}똑같이|똑같이\\s*다시|그대로 다시",
+      "question": "지난번 주문과 같게 하신다고 하셨는데, 저희가 지난 주문서를 확인할 수 있도록 주문 날짜나 사양(크기·용지·수량)을 알려 주시겠어요?",
+      "resolved_by_fields": []
+    },
+    {
+      "id": "folding_reference",
+      "pattern": "두 번 접(?!어 3면)|세 번 접|(?<!3단 )병풍(?!\\s*3단)",
+      "question": "접은 뒤 몇 면으로 나눌지, 어떤 방향으로 접을지 알려 주세요.",
+      "resolved_by_fields": [
+        "folding"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "LF-A02",
+      "type": "ask",
+      "grade": "derived",
+      "requires_vendor": "레드프린팅",
+      "when": {
+        "leaflet_product": {
+          "eq": "디지털"
+        },
+        "paper": {
+          "eq": "아트지"
+        },
+        "weight_g": {
+          "present": true,
+          "not_in": [
+            150,
+            180,
+            200,
+            250,
+            300
+          ]
+        }
+      },
+      "question": "디지털 아트지 상품의 선택 가능 평량을 확인해 주세요. 현재 입력한 평량은 공개 주문 화면의 아트지 목록에 없습니다.",
+      "source": {
+        "vendor": "레드프린팅",
+        "url": "https://www.redprinting.co.kr/ko/product/item/PR/PRLFXXX",
+        "quote": "150g 180g 200g 250g 300g",
+        "checked": "2026-12-01",
+        "evidence_level": "요약에서 옮김(열람 원문에서 같은 글자를 다시 찾지 못함)"
+      },
+      "scope": "레드프린팅 디지털 리플렛 아트지 옵션 관찰"
+    },
+    {
+      "id": "LF-A03",
+      "type": "ask",
+      "grade": "derived",
+      "requires_vendor": "레드프린팅",
+      "when": {
+        "leaflet_product": {
+          "eq": "디지털"
+        },
+        "paper": {
+          "eq": "아트지"
+        },
+        "weight_g": {
+          "eq": 150
+        },
+        "coating": {
+          "in": [
+            "무광코팅",
+            "유광코팅",
+            "코팅 지정"
+          ]
+        }
+      },
+      "question": "확인한 디지털 아트지 150g 옵션은 코팅을 선택할 수 없습니다. 제작처와 용지·코팅 옵션을 확인해 주세요.",
+      "source": {
+        "vendor": "레드프린팅",
+        "url": "https://www.redprinting.co.kr/ko/product/item/PR/PRLFXXX",
+        "quote": "150g에서 코팅·책받침코팅·부분UV 선택 불가, 250g에서 선택 가능",
+        "checked": "2026-12-01",
+        "note": "열람 당시 주문 폼 상태 관찰. 열람 요약의 관찰 기록이고 원문 문장은 없음",
+        "evidence_level": "요약에서 옮김(열람 원문에서 같은 글자를 다시 찾지 못함)"
+      },
+      "scope": "레드프린팅 디지털 리플렛 아트지 코팅 선택 관찰"
+    },
+    {
+      "id": "LF-H01",
+      "type": "forbid",
+      "grade": "hard",
+      "when": {
+        "folding": {
+          "in": [
+            "2단",
+            "3단",
+            "4단",
+            "Z접지",
+            "대문접지",
+            "방식 미정"
+          ]
+        },
+        "weight_g": {
+          "gte": 150
+        },
+        "crease": {
+          "eq": false
+        }
+      },
+      "message": "150g 이상 용지를 접으면서 오시(누름선)를 빼면 제작하지 않습니다. 오시 없이 두꺼운 종이를 접으면 접힌 자리가 터질 수 있습니다.",
+      "customer_text": "150g 이상 두꺼운 종이를 접을 때는 오시(접는 자리 누름선)를 꼭 넣어야 해서, 오시를 빼고는 제작할 수 없습니다.",
+      "options": [
+        {
+          "label": "오시를 넣고 그대로 진행",
+          "set": {
+            "crease": true
+          }
+        }
+      ],
+      "source": {
+        "vendor": "레드프린팅",
+        "url": "https://www.redprinting.co.kr/ko/guide3/view/folding",
+        "quote": "배경 색상이 없더라도 150g 이상은 꼭 오시를 함께 선택해 주셔야 합니다.",
+        "checked": "2026-12-01"
+      },
+      "scope": "레드프린팅 접지 가이드의 150g 이상 규칙"
+    },
+    {
+      "id": "LF-H02",
+      "type": "forbid",
+      "grade": "hard",
+      "when": {
+        "leaflet_product": {
+          "eq": "옵셋"
+        },
+        "weight_g": {
+          "lte": 120
+        },
+        "crease": {
+          "eq": true
+        }
+      },
+      "message": "120g 이하 용지에는 오시를 넣지 않습니다.",
+      "customer_text": "120g 이하 얇은 종이에는 오시(누름선)를 넣을 수 없습니다.",
+      "options": [
+        {
+          "label": "오시 없이 진행",
+          "set": {
+            "crease": false
+          }
+        }
+      ],
+      "source": {
+        "vendor": "레드프린팅",
+        "url": "https://www.redprinting.co.kr/ko/product/item/HL/HLLFDFT",
+        "quote": "120g이하 용지 오시 불가.",
+        "checked": "2026-12-01",
+        "note": "[옵셋] 리플렛 주문 화면에서 090g 선택 후 오시를 고르면 1~2초 표시되는 토스트 문구. 토스트 뒤에도 오시 선택이 남았고, 주문 차단 미확인"
+      },
+      "scope": "레드프린팅 옵셋 리플렛 오시 선택"
+    },
+    {
+      "id": "LF-H03",
+      "type": "forbid",
+      "grade": "hard",
+      "when": {
+        "weight_g": {
+          "lte": 100
+        },
+        "coating": {
+          "in": [
+            "무광코팅",
+            "유광코팅",
+            "코팅 지정"
+          ]
+        }
+      },
+      "message": "100g 이하 용지는 코팅하지 않습니다.",
+      "customer_text": "100g 이하 용지는 코팅할 수 없습니다. 용지 상품과 평량을 함께 확인하겠습니다.",
+      "options": [
+        {
+          "label": "용지 그대로, 코팅 없이 진행",
+          "set": {
+            "coating": "없음"
+          }
+        }
+      ],
+      "source": {
+        "vendor": "레드프린팅",
+        "url": "https://www.redprinting.co.kr/ko/guide3/view/lamination",
+        "quote": "또한 평량이 100g 이하인 종이는 코팅 가공이 어렵고 가공 후에도 품질이 떨어져 코팅을 하지 않습니다.",
+        "checked": "2026-12-01"
+      },
+      "scope": "레드프린팅 코팅 가이드"
+    },
+    {
+      "id": "LF-H04",
+      "type": "forbid",
+      "grade": "hard",
+      "when": {
+        "paper": {
+          "eq": "모조지"
+        },
+        "coating": {
+          "in": [
+            "무광코팅",
+            "유광코팅",
+            "코팅 지정"
+          ]
+        },
+        "coating_side": {
+          "eq": "표지 단면"
+        }
+      },
+      "message": "모조지 리플렛은 표지 코팅을 하지 않습니다.",
+      "customer_text": "모조지 리플렛에는 표지 한 면 코팅을 넣을 수 없습니다.",
+      "options": [
+        {
+          "label": "모조지 그대로, 코팅 없이 진행",
+          "set": {
+            "coating": "없음"
+          }
+        }
+      ],
+      "source": {
+        "vendor": "비즈하우스",
+        "url": "https://help.bizhows.com/hc/ko/articles/54198434348569",
+        "quote": "'단면(표지) 코팅'이 불가해요.",
+        "checked": "2026-12-01",
+        "note": "[리플렛] 용지 추천 도움말의 모조지 설명"
+      },
+      "scope": "비즈하우스 모조지 리플렛 단면(표지) 코팅"
+    },
+    {
+      "id": "LF-A04",
+      "type": "ask",
+      "grade": "derived",
+      "requires_rule": "LF-H04",
+      "when": {
+        "paper": {
+          "eq": "모조지"
+        },
+        "coating": {
+          "in": [
+            "무광코팅",
+            "유광코팅",
+            "코팅 지정"
+          ]
+        },
+        "coating_side": {
+          "absent": true
+        }
+      },
+      "question": "코팅은 표지 한 면인가요, 양면인가요? 적용할 면과 상품 조건을 확인해 주세요.",
+      "source": {
+        "vendor": "비즈하우스",
+        "url": "https://help.bizhows.com/hc/ko/articles/54198434348569",
+        "quote": "'단면(표지) 코팅'이 불가해요.",
+        "checked": "2026-12-01"
+      },
+      "scope": "비즈하우스 모조지 리플렛 코팅 면 확인"
+    },
+    {
+      "id": "LF-A05",
+      "type": "ask",
+      "grade": "derived",
+      "requires_rule": "LF-H04",
+      "when": {
+        "paper": {
+          "eq": "모조지"
+        },
+        "coating": {
+          "in": [
+            "무광코팅",
+            "유광코팅",
+            "코팅 지정"
+          ]
+        },
+        "coating_side": {
+          "in": [
+            "양면",
+            "안쪽면"
+          ]
+        }
+      },
+      "question": "안쪽면 코팅은 상품에 따라 제한이 있습니다. 주문 상품과 코팅 가능 면을 확인해 주세요.",
+      "source": {
+        "vendor": "비즈하우스",
+        "url": "https://help.bizhows.com/hc/ko/articles/54198519783705",
+        "quote": "코팅은 표지(바깥면)만 가능하며, 안쪽면은 코팅이 불가합니다.",
+        "checked": "2026-12-01",
+        "evidence_level": "요약에서 옮김(열람 원문에서 같은 글자를 다시 찾지 못함)"
+      },
+      "scope": "비즈하우스 리플렛 안쪽면 코팅 상품 확인"
+    },
+    {
+      "id": "LF-S01",
+      "type": "forbid",
+      "grade": "soft",
+      "when": {
+        "paper": {
+          "in": [
+            "모조지",
+            "랑데뷰"
+          ]
+        },
+        "coating": {
+          "in": [
+            "무광코팅",
+            "유광코팅",
+            "코팅 지정"
+          ]
+        }
+      },
+      "message": "모조지·랑데뷰처럼 질감 있는 종이는 코팅이 뜰 수 있어 권장하지 않습니다.",
+      "source": {
+        "vendor": "레드프린팅",
+        "url": "https://www.redprinting.co.kr/ko/guide3/view/lamination",
+        "quote": "모조지, 랑데부 등 표면에 질감이 있는 종이들은 코팅을 할 경우코팅이 뜨는 현상이 생길 수 있어 권장하지 않습니다.",
+        "checked": "2026-12-01"
+      },
+      "scope": "레드프린팅 코팅 가이드"
+    },
+    {
+      "id": "LF-S02",
+      "type": "ask",
+      "grade": "derived",
+      "requires_rule": "LF-H01",
+      "when": {
+        "folding": {
+          "in": [
+            "2단",
+            "3단",
+            "4단",
+            "Z접지",
+            "대문접지",
+            "방식 미정"
+          ]
+        },
+        "weight_g": {
+          "gte": 150
+        },
+        "crease": {
+          "absent": true
+        }
+      },
+      "question": "150g 이상 용지에 접지를 요청하셨어요. 오시(누름선)를 넣어도 될까요?",
+      "options": [
+        {
+          "label": "오시 추가",
+          "set": {
+            "crease": true
+          }
+        }
+      ],
+      "source": {
+        "vendor": "레드프린팅",
+        "url": "https://www.redprinting.co.kr/ko/guide3/view/folding",
+        "quote": "배경 색상이 없더라도 150g 이상은 꼭 오시를 함께 선택해 주셔야 합니다.",
+        "checked": "2026-12-01"
+      },
+      "scope": "LF-H01 적용 시 오시 확인",
+      "message": "150g 이상 용지를 접는 주문인데 고객이 오시를 말하지 않았습니다. 오시(누름선)를 넣어 작업하고 고객에게 알려 주세요."
+    },
+    {
+      "id": "LF-S03",
+      "type": "forbid",
+      "grade": "soft",
+      "when": {
+        "folding": {
+          "eq": "3단"
+        },
+        "paper": {
+          "present": true,
+          "ne": "모조지"
+        },
+        "weight_g": {
+          "gt": 150
+        },
+        "coating": {
+          "absent": true
+        }
+      },
+      "message": "비즈하우스 3단 리플렛 가이드는 150g 초과 접지에 코팅을 권장합니다. 용지별 코팅 가능 여부를 확인해 주세요.",
+      "source": {
+        "vendor": "비즈하우스",
+        "url": "https://www.bizhows.com/ko/v/option?mock=8300_200_8302",
+        "quote": "평량 150g초과인 경우 터짐 현상 방지를 위해 표지 코팅을 권장합니다.",
+        "checked": "2026-12-01"
+      },
+      "scope": "비즈하우스 3단 리플렛"
+    },
+    {
+      "id": "LF-A01",
+      "type": "ask",
+      "grade": "derived",
+      "when": {
+        "folding": {
+          "in": [
+            "2단",
+            "3단",
+            "4단",
+            "Z접지",
+            "대문접지",
+            "방식 미정"
+          ]
+        },
+        "size": {
+          "present": true
+        },
+        "size_basis": {
+          "absent": true
+        }
+      },
+      "question": "말씀하신 크기가 펼쳤을 때 크기인가요, 접은 뒤 크기인가요?",
+      "options": [
+        {
+          "label": "펼쳤을 때 크기",
+          "set": {
+            "size_basis": "펼침"
+          }
+        },
+        {
+          "label": "접은 뒤 크기",
+          "set": {
+            "size_basis": "접힘"
+          }
+        }
+      ],
+      "source": {
+        "vendor": "오프린트미",
+        "url": "https://www.ohprint.me/products/202009005001",
+        "quote": "A5\t297\t210",
+        "checked": "2026-12-01",
+        "note": "같은 규격 이름을 업체마다 다르게 씀: 오프린트미 2단 'A5'는 펼친 크기 297×210(접은 크기가 A5), 비즈하우스 3단 리플렛 'A4(29.7cm x 21.0cm)'는 펼친 크기가 A4"
+      },
+      "scope": "접지 주문의 펼침/접힘 규격 확인. 오프린트미 2단 규격 표기 참고"
+    }
+  ],
+  "lead_time": {
+    "id": "LF-T01",
+    "grade": "soft",
+    "event": "출고",
+    "observed_date": "2026-12-03",
+    "observation_context": "2026-12-01 정상 파일·결제, 디지털 리플렛 기본 옵션",
+    "guide_add_on_days": 1,
+    "source": {
+      "vendor": "레드프린팅",
+      "url": "https://www.redprinting.co.kr/ko/product/item/PR/PRLFXXX",
+      "quote": "✅후가공 추가시 안내된 출고예정일보다 +1일 추가됩니다.",
+      "checked": "2026-12-01"
+    },
+    "scope": "레드프린팅 리플렛 출고 화면의 관측과 후가공 안내"
+  },
+  "vendor_scope": [
+    "레드프린팅",
+    "비즈하우스",
+    "오프린트미"
+  ],
+  "file_guidance": [
+    {
+      "id": "LF-F01",
+      "property": "bleed_mm_per_edge",
+      "value": 2,
+      "scope": "레드프린팅 일반 작업 가이드",
+      "source": {
+        "vendor": "레드프린팅",
+        "url": "https://www.redprinting.co.kr/ko/guide3/view/trim-and-work-size",
+        "quote": "상하좌우 각 2mm 재단 선 바깥으로 이미지를 채워주세요.",
+        "checked": "2026-12-01"
+      }
+    },
+    {
+      "id": "LF-F02",
+      "property": "recommended_dpi",
+      "value": 300,
+      "scope": "레드프린팅 일반 작업 가이드, 인쇄 크기 기준",
+      "source": {
+        "vendor": "레드프린팅",
+        "url": "https://www.redprinting.co.kr/ko/guide3/view/print-data-guide",
+        "quote": "보통 인쇄 적합한 해상도는 인쇄하려는 크기 기준 300DPI 이상입니다.",
+        "checked": "2026-12-01"
+      }
+    },
+    {
+      "id": "LF-F03",
+      "property": "color_mode",
+      "value": "CMYK",
+      "scope": "비즈하우스 파일 주문 가이드",
+      "source": {
+        "vendor": "비즈하우스",
+        "url": "https://help.bizhows.com/hc/ko/articles/4428331550489",
+        "quote": "파일 주문은 CMYK 색상모드로 작업해 주세요.",
+        "checked": "2026-12-01"
+      }
+    }
+  ]
+}

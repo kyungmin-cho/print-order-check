@@ -1,0 +1,1267 @@
+{
+  "item": "card",
+  "label": "명함",
+  "version": 1,
+  "item_aliases": [
+    "명함"
+  ],
+  "fields": {
+    "card_product": {
+      "label": "상품 구분",
+      "type": "flag",
+      "aliases": [
+        "카드명함",
+        "카드 명함"
+      ],
+      "display_true": "카드 명함 상품",
+      "display_false": "카드 명함 상품 아님"
+    },
+    "size": {
+      "label": "규격",
+      "type": "enum",
+      "required": true,
+      "question": "명함의 가로×세로 크기를 mm로 알려 주세요.",
+      "values": [
+        {
+          "value": "90×50",
+          "aliases": [
+            "90x50",
+            "90*50",
+            "90×50",
+            "90X50",
+            "일반 사이즈",
+            "기본 사이즈",
+            "보통 크기",
+            "기본 크기"
+          ],
+          "dims_mm": [
+            90,
+            50
+          ]
+        },
+        {
+          "value": "86×52",
+          "aliases": [
+            "86x52",
+            "86*52",
+            "86×52"
+          ],
+          "dims_mm": [
+            86,
+            52
+          ]
+        },
+        {
+          "value": "86×54",
+          "aliases": [
+            "86x54",
+            "86*54",
+            "86×54",
+            "카드 크기",
+            "카드 사이즈",
+            "신용카드 크기"
+          ],
+          "dims_mm": [
+            86,
+            54
+          ]
+        },
+        {
+          "value": "54×86",
+          "aliases": [
+            "54x86",
+            "54*86",
+            "54×86"
+          ],
+          "dims_mm": [
+            54,
+            86
+          ]
+        },
+        {
+          "value": "85×55",
+          "aliases": [
+            "85x55",
+            "85*55",
+            "85×55"
+          ],
+          "dims_mm": [
+            85,
+            55
+          ]
+        },
+        {
+          "value": "91×55",
+          "aliases": [
+            "91x55",
+            "91*55",
+            "91×55"
+          ],
+          "dims_mm": [
+            91,
+            55
+          ]
+        }
+      ]
+    },
+    "quantity": {
+      "label": "수량",
+      "type": "quantity",
+      "required": true,
+      "unit_label": "매",
+      "question": "몇 장 필요하신가요?",
+      "units": {
+        "장": 1,
+        "매": 1,
+        "개": 1,
+        "통": null,
+        "박스": null,
+        "갑": null
+      },
+      "unit_question": "말씀하신 수량 \"{quote}\"의 전체 장수를 알려 주시겠어요? 한 통에 몇 장으로 생각하시는지도 함께 알려 주세요."
+    },
+    "paper": {
+      "label": "용지",
+      "type": "enum",
+      "required": true,
+      "specific_values": {
+        "펄지": [
+          "스타드림골드",
+          "스타드림수정",
+          "스타드림오팔",
+          "스타드림다이아",
+          "스타드림실버",
+          "스타라이트화이트"
+        ]
+      },
+      "question": "용지를 정해 주세요(일반 스노우지, 고급 랑데뷰·반누보 등, 투명 PET).",
+      "values": [
+        {
+          "value": "스노우지",
+          "aliases": [
+            "스노우지",
+            "스노우",
+            "일반지",
+            "일반 용지"
+          ]
+        },
+        {
+          "value": "아트지",
+          "aliases": [
+            "아트지"
+          ]
+        },
+        {
+          "value": "패턴아트지",
+          "aliases": [
+            "패턴아트지",
+            "패턴 아트지"
+          ]
+        },
+        {
+          "value": "랑데뷰",
+          "aliases": [
+            "랑데뷰"
+          ]
+        },
+        {
+          "value": "반누보",
+          "aliases": [
+            "반누보"
+          ]
+        },
+        {
+          "value": "몽블랑",
+          "aliases": [
+            "몽블랑"
+          ]
+        },
+        {
+          "value": "펄지",
+          "aliases": [
+            "펄지",
+            "펄 용지",
+            "스타드림",
+            "펄"
+          ]
+        },
+        {
+          "value": "스타드림골드",
+          "aliases": [
+            "스타드림골드",
+            "스타드림 골드"
+          ]
+        },
+        {
+          "value": "스타라이트화이트",
+          "aliases": [
+            "스타라이트화이트",
+            "스타라이트 화이트"
+          ]
+        },
+        {
+          "value": "크라프트",
+          "aliases": [
+            "크라프트",
+            "갈색 종이"
+          ]
+        },
+        {
+          "value": "뉴크라프트보드",
+          "aliases": [
+            "뉴크라프트보드",
+            "뉴 크라프트 보드"
+          ]
+        },
+        {
+          "value": "PET",
+          "aliases": [
+            "PET",
+            "pet",
+            "투명 명함",
+            "투명명함",
+            "플라스틱 명함"
+          ]
+        },
+        {
+          "value": "PET 실버",
+          "aliases": [
+            "PET 실버",
+            "실버 PET",
+            "PET실버",
+            "pet실버",
+            "은색 PET"
+          ]
+        },
+        {
+          "value": "PET 골드",
+          "aliases": [
+            "PET 골드",
+            "골드 PET",
+            "PET골드",
+            "금색 PET"
+          ]
+        },
+        {
+          "value": "PET 화이트",
+          "aliases": [
+            "PET 화이트",
+            "화이트 PET",
+            "PET화이트",
+            "흰색 PET"
+          ]
+        },
+        {
+          "value": "프리미엄반누보",
+          "aliases": [
+            "프리미엄반누보",
+            "프리미엄 반누보"
+          ]
+        },
+        {
+          "value": "반누보 화이트",
+          "aliases": [
+            "반누보 화이트",
+            "반누보화이트"
+          ]
+        },
+        {
+          "value": "코팅스노우지",
+          "aliases": [
+            "코팅스노우지",
+            "코팅스노우",
+            "코팅 스노우지",
+            "코팅 스노우"
+          ]
+        },
+        {
+          "value": "무코팅스노우지",
+          "aliases": [
+            "무코팅스노우지",
+            "무코팅스노우",
+            "무코팅 스노우지",
+            "무코팅 스노우"
+          ]
+        },
+        {
+          "value": "휘라레",
+          "aliases": [
+            "휘라레",
+            "휘라레지"
+          ]
+        },
+        {
+          "value": "엑스트라 휘라레",
+          "aliases": [
+            "엑스트라 휘라레",
+            "엑스트라휘라레"
+          ]
+        },
+        {
+          "value": "탄트지",
+          "aliases": [
+            "탄트지",
+            "탄트"
+          ]
+        },
+        {
+          "value": "대례지",
+          "aliases": [
+            "대례지"
+          ]
+        },
+        {
+          "value": "스타드림수정",
+          "aliases": [
+            "스타드림수정",
+            "스타드림 수정"
+          ]
+        },
+        {
+          "value": "스타드림오팔",
+          "aliases": [
+            "스타드림오팔",
+            "스타드림 오팔"
+          ]
+        },
+        {
+          "value": "스타드림다이아",
+          "aliases": [
+            "스타드림다이아",
+            "스타드림 다이아"
+          ]
+        },
+        {
+          "value": "스타드림실버",
+          "aliases": [
+            "스타드림실버",
+            "스타드림 실버"
+          ]
+        }
+      ]
+    },
+    "weight_g": {
+      "label": "평량",
+      "type": "weight",
+      "unit_label": "g",
+      "after_field": "paper",
+      "required_when": {
+        "paper": {
+          "not_in": [
+            "PET",
+            "PET 실버",
+            "PET 골드",
+            "PET 화이트"
+          ]
+        }
+      },
+      "question": "용지 평량은 몇 g으로 할까요?"
+    },
+    "sides": {
+      "label": "인쇄면",
+      "type": "enum",
+      "required": true,
+      "question": "앞면만 인쇄할까요, 앞뒤 양면 인쇄할까요?",
+      "values": [
+        {
+          "value": "양면",
+          "aliases": [
+            "양면",
+            "앞뒤",
+            "앞 뒤",
+            "앞뒷면",
+            "뒷면도",
+            "양쪽 인쇄",
+            "양쪽 다 인쇄",
+            "양쪽면"
+          ]
+        },
+        {
+          "value": "단면",
+          "aliases": [
+            "단면",
+            "한면",
+            "한 면",
+            "한 면만",
+            "한면만",
+            "앞면만",
+            "한쪽만",
+            "한 쪽만",
+            "한쪽 인쇄",
+            "한 쪽 인쇄",
+            "앞쪽만",
+            "앞에만",
+            "뒷면은 비워",
+            "뒷면 없이"
+          ]
+        }
+      ],
+      "options": [
+        {
+          "label": "단면(앞면만)",
+          "set": {
+            "sides": "단면"
+          }
+        },
+        {
+          "label": "양면(앞뒤)",
+          "set": {
+            "sides": "양면"
+          }
+        }
+      ]
+    },
+    "coating": {
+      "label": "코팅",
+      "type": "enum",
+      "values": [
+        {
+          "value": "무광코팅",
+          "aliases": [
+            "무광코팅",
+            "무광 코팅"
+          ]
+        },
+        {
+          "value": "유광코팅",
+          "aliases": [
+            "유광코팅",
+            "유광 코팅"
+          ]
+        },
+        {
+          "value": "코팅 지정",
+          "aliases": [
+            "표지 코팅",
+            "표지에 코팅",
+            "안쪽면 코팅",
+            "안쪽 면 코팅",
+            "안쪽면에 코팅",
+            "코팅 추가",
+            "단면 코팅",
+            "양면 코팅",
+            "코팅 단면",
+            "코팅 양면",
+            "코팅은 단면",
+            "코팅은 양면",
+            "코팅을 단면",
+            "코팅을 양면",
+            "코팅 요청",
+            "코팅은 안쪽면",
+            "코팅은 안쪽 면",
+            "코팅을 안쪽면",
+            "코팅해",
+            "코팅 해",
+            "코팅해서",
+            "코팅 해서",
+            "코팅 넣",
+            "코팅도 넣",
+            "코팅으로",
+            "코팅 부탁",
+            "코팅도",
+            "라미네이팅",
+            "라미네이션"
+          ]
+        }
+      ],
+      "none_value": "없음",
+      "none_aliases": [
+        "코팅 없이",
+        "코팅 안",
+        "코팅은 안",
+        "코팅 빼",
+        "코팅은 빼",
+        "노코팅",
+        "코팅 x",
+        "코팅X",
+        "라미네이팅 없이",
+        "라미네이션 없이"
+      ]
+    },
+    "finishing": {
+      "label": "후가공",
+      "type": "multi",
+      "request_label": "후가공",
+      "unverified_pattern": "(?:디지털|불)\\s*박",
+      "question": "요청하신 후가공의 이름을 확인해 주세요. 후가공이 필요 없으면 없다고 알려 주세요.",
+      "none_value": "없음",
+      "none_aliases": [
+        "후가공 없음",
+        "후가공 없이",
+        "후가공 필요 없어요",
+        "후가공은 없어요",
+        "후가공은 필요 없어요",
+        "후가공 빼주세요",
+        "후가공 빼 주세요",
+        "후가공은 빼주세요",
+        "후가공은 빼 주세요",
+        "후가공 빼고",
+        "후가공은 빼고",
+        "후가공 안 할게요",
+        "후가공은 안 할게요",
+        "후가공은 안 해도 돼요",
+        "후가공 안 해요"
+      ],
+      "detail_aliases": {
+        "박": {
+          "금박": [
+            "금박",
+            "골드박",
+            "금색 박",
+            "금색박",
+            "골드 포일"
+          ],
+          "은박": [
+            "은박",
+            "실버박",
+            "은색 박",
+            "은색박",
+            "실버 포일"
+          ],
+          "홀로그램박": [
+            "홀로그램박",
+            "홀로그램 박",
+            "홀로박"
+          ],
+          "백박": [
+            "백박",
+            "화이트박",
+            "백색박",
+            "백색 박"
+          ],
+          "먹박": [
+            "먹박"
+          ],
+          "적박": [
+            "적박"
+          ],
+          "청박": [
+            "청박"
+          ],
+          "로즈골드박": [
+            "로즈골드박"
+          ],
+          "동박": [
+            "동박"
+          ]
+        },
+        "형압": {
+          "양각": [
+            "양각",
+            "엠보",
+            "엠보싱"
+          ],
+          "음각": [
+            "음각",
+            "디보싱"
+          ]
+        }
+      },
+      "values": [
+        {
+          "value": "귀도리",
+          "aliases": [
+            "귀도리",
+            "모서리 둥글",
+            "둥근 모서리",
+            "라운드",
+            "모서리 라운드"
+          ]
+        },
+        {
+          "value": "박",
+          "aliases": [
+            "박 가공",
+            "박가공",
+            "박으로",
+            "포일",
+            "핫스탬핑",
+            "박찍기",
+            "박 찍기"
+          ]
+        },
+        {
+          "value": "형압",
+          "aliases": [
+            "형압"
+          ]
+        },
+        {
+          "value": "오시",
+          "aliases": [
+            "오시",
+            "누름선"
+          ]
+        },
+        {
+          "value": "타공",
+          "aliases": [
+            "타공",
+            "구멍"
+          ]
+        },
+        {
+          "value": "도무송",
+          "aliases": [
+            "도무송",
+            "모양 따기",
+            "모양따기",
+            "칼선"
+          ]
+        },
+        {
+          "value": "에폭시",
+          "aliases": [
+            "에폭시"
+          ]
+        }
+      ]
+    },
+    "deadline": {
+      "label": "납기",
+      "type": "date",
+      "required": true,
+      "question": "언제까지 받으셔야 하는지 날짜를 알려 주세요.",
+      "unit_question": "말씀하신 납기 \"{quote}\"의 정확한 날짜(몇 월 며칠)를 알려 주시겠어요?"
+    },
+    "receive": {
+      "label": "수령 방법",
+      "type": "enum",
+      "values": [
+        {
+          "value": "방문 수령",
+          "aliases": [
+            "찾으러",
+            "가지러",
+            "픽업",
+            "방문 수령",
+            "직접 받",
+            "매장에서 받",
+            "들를게"
+          ]
+        },
+        {
+          "value": "택배",
+          "aliases": [
+            "택배",
+            "배송",
+            "보내주",
+            "부쳐"
+          ]
+        },
+        {
+          "value": "퀵",
+          "aliases": [
+            "퀵"
+          ]
+        }
+      ]
+    }
+  },
+  "triggers": [
+    {
+      "id": "past_reference",
+      "pattern": "저번(?:처럼|이랑|과|하고|에 한|에 했던| 거)|지난번(?:처럼|이랑|과|하고|에 한|에 했던| 거)|전에 (?:한|했던) (?:거|것)|(?:저번|지난번|예전|이전|전에|원래)[^.!?\\n]{0,8}똑같이|똑같이\\s*다시|그대로 다시",
+      "question": "지난번 주문과 같게 하신다고 하셨는데, 저희가 지난 주문서를 확인할 수 있도록 주문 날짜나 사양(크기·용지·수량)을 알려 주시겠어요?",
+      "resolved_by_fields": []
+    }
+  ],
+  "rules": [
+    {
+      "id": "CD-H01",
+      "type": "forbid",
+      "grade": "hard",
+      "when": {
+        "paper": {
+          "in": [
+            "PET 실버",
+            "PET 골드",
+            "PET 화이트"
+          ]
+        },
+        "finishing": {
+          "has": [
+            "박",
+            "형압"
+          ]
+        }
+      },
+      "message": "비즈하우스 표의 PET 실버·골드·화이트에는 박과 형압을 넣을 수 없습니다.",
+      "customer_text": "선택하신 PET 용지에는 박 가공과 형압(눌러 찍기)을 넣을 수 없습니다.",
+      "options": [
+        {
+          "label": "PET 그대로, 박·형압 없이 진행",
+          "remove": {
+            "finishing": [
+              "박",
+              "형압"
+            ]
+          }
+        }
+      ],
+      "source": {
+        "vendor": "비즈하우스",
+        "url": "https://help.bizhows.com/hc/ko/articles/50360375328665",
+        "quote": "PET 실버 | 불가 | 불가 PET 골드 | 불가 | 불가 PET 화이트 | 불가 | 불가",
+        "checked": "2026-12-01",
+        "note": "[카드 명함] 표의 세 행(열: 명함 종류 | 형압 | 박가공(앞/뒷면)). 원문은 줄바꿈으로 나뉨. 표 위 본문: '아래 표에서 불가로 확인되는 용지는 형압, 박가공이 어려운 점 양해 부탁드립니다.'"
+      },
+      "scope": "비즈하우스 카드 명함 PET 실버·골드·화이트"
+    },
+    {
+      "id": "CD-H02",
+      "type": "forbid",
+      "grade": "hard",
+      "when": {
+        "paper": {
+          "eq": "아트지"
+        },
+        "weight_g": {
+          "eq": 250
+        },
+        "finishing": {
+          "has": [
+            "박",
+            "형압"
+          ]
+        }
+      },
+      "message": "아트지 250g에는 박과 형압을 하지 않습니다.",
+      "customer_text": "아트지 250g에는 박 가공과 형압을 할 수 없습니다.",
+      "options": [
+        {
+          "label": "아트지 그대로, 박·형압 없이 진행",
+          "remove": {
+            "finishing": [
+              "박",
+              "형압"
+            ]
+          }
+        }
+      ],
+      "source": {
+        "vendor": "비즈하우스",
+        "url": "https://help.bizhows.com/hc/ko/articles/50360375328665",
+        "quote": "아트지 250g | 불가 | 불가",
+        "checked": "2026-12-01",
+        "note": "형압·박 가능 용지 표의 행(형압, 박 순서)"
+      },
+      "scope": "비즈하우스 후가공 가능 용지 표의 아트지 250g"
+    },
+    {
+      "id": "CD-H08",
+      "type": "forbid",
+      "grade": "hard",
+      "when": {
+        "paper": {
+          "eq": "패턴아트지"
+        },
+        "weight_g": {
+          "eq": 250
+        },
+        "finishing": {
+          "has": [
+            "박",
+            "형압"
+          ]
+        }
+      },
+      "message": "패턴 명함의 패턴아트지 250g에는 박과 형압을 넣을 수 없습니다.",
+      "customer_text": "패턴아트지 250g 명함에는 박 가공과 형압을 할 수 없습니다.",
+      "options": [
+        {
+          "label": "패턴아트지 그대로, 박·형압 없이 진행",
+          "remove": {
+            "finishing": [
+              "박",
+              "형압"
+            ]
+          }
+        }
+      ],
+      "source": {
+        "vendor": "비즈하우스",
+        "url": "https://help.bizhows.com/hc/ko/articles/50360375328665",
+        "quote": "패턴아트지 250g | 불가 | 불가",
+        "checked": "2026-12-01",
+        "note": "패턴 명함 표의 행(형압, 박 순서)"
+      },
+      "scope": "비즈하우스 패턴 명함의 패턴아트지 250g"
+    },
+    {
+      "id": "CD-H03",
+      "type": "range",
+      "grade": "hard",
+      "when": {
+        "paper": {
+          "eq": "반누보 화이트"
+        },
+        "weight_g": {
+          "eq": 320
+        },
+        "finishing": {
+          "has": "에폭시"
+        }
+      },
+      "then": {
+        "quantity": {
+          "gte": 200
+        }
+      },
+      "message": "반누보 화이트 320g에 에폭시를 넣으려면 200매 이상이어야 합니다.",
+      "customer_text": "반누보 화이트 320g 명함에 에폭시(볼록 부분 코팅)를 넣으려면 200장 이상 주문하셔야 합니다.",
+      "options": [
+        {
+          "label": "200장으로 늘려 진행",
+          "set": {
+            "quantity": 200
+          }
+        }
+      ],
+      "source": {
+        "vendor": "성원애드피아",
+        "url": "https://www.swadpia.co.kr/goods/goods_view/CNC2000/GNC2001",
+        "quote": "반누보 화이트 320g 용지는 에폭시 선택시 매수를 200매 이상 선택 하셔야 합니다.",
+        "checked": "2026-12-01",
+        "note": "주문 화면의 검증 스크립트에 기록된 경고 문구. 경고창 표시를 재현한 관찰값은 아니다. 주문 차단 미확인. 스크립트는 100매를 고를 때만 경고한다. 규칙은 문구의 '200매 이상'을 따라 200매 미만 전체에 적용한다. 업체 화면의 수량 선택지 단위는 확인하지 않았다."
+      },
+      "scope": "성원애드피아 고급지 명함 반누보 화이트 320g"
+    },
+    {
+      "id": "CD-H04",
+      "type": "forbid",
+      "grade": "hard",
+      "when": {
+        "paper": {
+          "eq": "아트지"
+        },
+        "weight_g": {
+          "eq": 300
+        },
+        "finishing": {
+          "has": "박"
+        }
+      },
+      "message": "비즈하우스 프리미엄 명함의 아트지 300g에는 박 가공을 넣을 수 없습니다.",
+      "customer_text": "아트지 300g 명함에는 박 가공을 넣을 수 없습니다.",
+      "options": [
+        {
+          "label": "아트지 300g 그대로, 박 없이 진행",
+          "remove": {
+            "finishing": [
+              "박"
+            ]
+          }
+        }
+      ],
+      "source": {
+        "vendor": "비즈하우스",
+        "url": "https://help.bizhows.com/hc/ko/articles/50360375328665",
+        "quote": "아트지 300g | 가능 | 불가",
+        "checked": "2026-12-01"
+      },
+      "scope": "비즈하우스 프리미엄 명함 아트지 300g 박"
+    },
+    {
+      "id": "CD-H05",
+      "type": "forbid",
+      "grade": "hard",
+      "when": {
+        "paper": {
+          "eq": "프리미엄반누보"
+        },
+        "weight_g": {
+          "eq": 250
+        },
+        "finishing": {
+          "has": "박"
+        }
+      },
+      "message": "비즈하우스 기본 명함의 프리미엄반누보 250g에는 박 가공을 넣을 수 없습니다.",
+      "customer_text": "프리미엄반누보 250g 명함에는 박 가공을 넣을 수 없습니다.",
+      "options": [
+        {
+          "label": "프리미엄반누보 250g 그대로, 박 없이 진행",
+          "remove": {
+            "finishing": [
+              "박"
+            ]
+          }
+        }
+      ],
+      "source": {
+        "vendor": "비즈하우스",
+        "url": "https://help.bizhows.com/hc/ko/articles/50360375328665",
+        "quote": "프리미엄반누보 250g | 가능 | 불가",
+        "checked": "2026-12-01"
+      },
+      "scope": "비즈하우스 기본 명함 프리미엄반누보 250g 박"
+    },
+    {
+      "id": "CD-H06",
+      "type": "forbid",
+      "grade": "hard",
+      "when": {
+        "paper": {
+          "eq": "뉴크라프트보드"
+        },
+        "weight_g": {
+          "eq": 250
+        },
+        "finishing": {
+          "has": "박"
+        }
+      },
+      "message": "비즈하우스 재질 명함 뉴크라프트보드 250g에는 박 가공을 넣을 수 없습니다.",
+      "customer_text": "뉴크라프트보드 250g 명함에는 박 가공을 넣을 수 없습니다.",
+      "options": [
+        {
+          "label": "뉴크라프트보드 250g 그대로, 박 없이 진행",
+          "remove": {
+            "finishing": [
+              "박"
+            ]
+          }
+        }
+      ],
+      "source": {
+        "vendor": "비즈하우스",
+        "url": "https://help.bizhows.com/hc/ko/articles/50360375328665",
+        "quote": "뉴크라프트보드 250g | 가능 | 불가",
+        "checked": "2026-12-01"
+      },
+      "scope": "비즈하우스 재질 명함 뉴크라프트보드 250g 박"
+    },
+    {
+      "id": "CD-H07",
+      "type": "forbid",
+      "grade": "hard",
+      "when": {
+        "paper": {
+          "eq": "스타라이트화이트"
+        },
+        "weight_g": {
+          "eq": 200
+        },
+        "finishing": {
+          "has": "박"
+        }
+      },
+      "message": "비즈하우스 스타라이트화이트 200g 펄지 명함에 박 가공을 넣을 수 없습니다.",
+      "customer_text": "스타라이트화이트 200g 펄지 명함에는 박 가공을 넣을 수 없습니다.",
+      "options": [
+        {
+          "label": "스타라이트화이트 200g 그대로, 박 없이 진행",
+          "remove": {
+            "finishing": [
+              "박"
+            ]
+          }
+        }
+      ],
+      "source": {
+        "vendor": "비즈하우스",
+        "url": "https://help.bizhows.com/hc/ko/articles/50360375328665",
+        "quote": "스타라이트화이트200g | 가능 | 불가",
+        "checked": "2026-12-01",
+        "note": "표의 마지막 열은 박가공(앞/뒷면)"
+      },
+      "scope": "비즈하우스 펄지 명함 스타라이트화이트 200g 박"
+    },
+    {
+      "id": "CD-A05",
+      "type": "ask",
+      "grade": "derived",
+      "requires_rule": "CD-H01",
+      "when": {
+        "paper": {
+          "in": [
+            "PET 실버",
+            "PET 골드",
+            "PET 화이트"
+          ]
+        },
+        "size": {
+          "present": true,
+          "not_in": [
+            "86×54",
+            "54×86"
+          ]
+        }
+      },
+      "question": "선택하신 카드 명함의 규격을 확인해 주세요. 가로형 86×54mm, 세로형 54×86mm가 안내됩니다.",
+      "source": {
+        "vendor": "비즈하우스",
+        "url": "https://help.bizhows.com/hc/ko/articles/4483141512857",
+        "quote": "카드명함 (가로형) 86mm × 54mm",
+        "checked": "2026-12-01"
+      },
+      "scope": "비즈하우스 카드 명함 가로·세로 표준 규격"
+    },
+    {
+      "id": "CD-A06",
+      "type": "ask",
+      "grade": "derived",
+      "requires_rule": "CD-H01",
+      "when": {
+        "card_product": {
+          "eq": true
+        },
+        "paper": {
+          "not_in": [
+            "PET 실버",
+            "PET 골드",
+            "PET 화이트"
+          ]
+        },
+        "size": {
+          "present": true,
+          "not_in": [
+            "86×54",
+            "54×86"
+          ]
+        }
+      },
+      "question": "카드 명함 상품의 규격을 확인해 주세요. 가로형 86×54mm, 세로형 54×86mm가 안내됩니다.",
+      "source": {
+        "vendor": "비즈하우스",
+        "url": "https://help.bizhows.com/hc/ko/articles/4483141512857",
+        "quote": "카드명함 (가로형) 86mm × 54mm",
+        "checked": "2026-12-01"
+      },
+      "scope": "비즈하우스 카드명함 명시 상품 규격 확인"
+    },
+    {
+      "id": "CD-A02",
+      "type": "ask",
+      "grade": "derived",
+      "requires_rule": "CD-H05",
+      "when": {
+        "paper": {
+          "eq": "반누보"
+        },
+        "weight_g": {
+          "eq": 250
+        },
+        "finishing": {
+          "has": "박"
+        }
+      },
+      "question": "반누보 250g의 정확한 상품명을 알려 주세요. 프리미엄반누보 250g은 박 가공을 선택할 수 없습니다.",
+      "source": {
+        "vendor": "비즈하우스",
+        "url": "https://help.bizhows.com/hc/ko/articles/50360375328665",
+        "quote": "프리미엄반누보 250g | 가능 | 불가",
+        "checked": "2026-12-01"
+      },
+      "scope": "비즈하우스 기본 명함 반누보 품종 확인"
+    },
+    {
+      "id": "CD-A03",
+      "type": "ask",
+      "grade": "derived",
+      "requires_rule": "CD-H03",
+      "when": {
+        "paper": {
+          "eq": "반누보"
+        },
+        "weight_g": {
+          "eq": 320
+        },
+        "finishing": {
+          "has": "에폭시"
+        }
+      },
+      "question": "반누보 320g의 색상과 상품명을 알려 주세요.",
+      "source": {
+        "vendor": "성원애드피아",
+        "url": "https://www.swadpia.co.kr/goods/goods_view/CNC2000/GNC2001",
+        "quote": "반누보 화이트 320g 용지는 에폭시 선택시 매수를 200매 이상 선택 하셔야 합니다.",
+        "checked": "2026-12-01"
+      },
+      "scope": "성원애드피아 고급지 명함 반누보 품종 확인"
+    },
+    {
+      "id": "CD-A04",
+      "type": "ask",
+      "grade": "derived",
+      "requires_rule": "CD-H07",
+      "when": {
+        "paper": {
+          "eq": "펄지"
+        },
+        "finishing": {
+          "has": "박"
+        }
+      },
+      "question": "펄지 명함의 정확한 상품명을 알려 주세요. 박 가공 조건이 상품마다 다릅니다.",
+      "source": {
+        "vendor": "비즈하우스",
+        "url": "https://help.bizhows.com/hc/ko/articles/50360375328665",
+        "quote": "스타라이트화이트200g | 가능 | 불가",
+        "checked": "2026-12-01",
+        "note": "박가공(앞/뒷면) 열에서 스타드림골드 240g은 가능, 스타라이트화이트 200g은 불가"
+      },
+      "scope": "비즈하우스 명함 펄지 품종 확인"
+    },
+    {
+      "id": "CD-A07",
+      "type": "ask",
+      "grade": "derived",
+      "requires_rule": "CD-H06",
+      "when": {
+        "paper": {
+          "eq": "크라프트"
+        },
+        "finishing": {
+          "has": "박"
+        }
+      },
+      "question": "크라프트 명함의 정확한 용지명과 평량을 알려 주세요. 뉴크라프트보드 250g은 박 가공을 선택할 수 없습니다.",
+      "source": {
+        "vendor": "비즈하우스",
+        "url": "https://help.bizhows.com/hc/ko/articles/50360375328665",
+        "quote": "뉴크라프트보드 250g | 가능 | 불가",
+        "checked": "2026-12-01",
+        "note": "표의 마지막 열은 박가공(앞/뒷면)"
+      },
+      "scope": "비즈하우스 재질 명함 크라프트 품종 확인"
+    },
+    {
+      "id": "CD-A01",
+      "type": "ask",
+      "grade": "derived",
+      "requires_rule": "CD-H01",
+      "when": {
+        "paper": {
+          "eq": "PET"
+        },
+        "finishing": {
+          "has": [
+            "박",
+            "형압"
+          ]
+        }
+      },
+      "question": "PET 명함의 용지를 실버, 골드, 화이트 또는 다른 상품명으로 확인해 주세요.",
+      "source": {
+        "vendor": "비즈하우스",
+        "url": "https://help.bizhows.com/hc/ko/articles/50360375328665",
+        "quote": "PET 실버 | 불가 | 불가",
+        "checked": "2026-12-01"
+      },
+      "scope": "비즈하우스 후가공 표와 PET 품종 확인"
+    },
+    {
+      "id": "CD-S01",
+      "type": "forbid",
+      "grade": "soft",
+      "when": {
+        "paper": {
+          "eq": "PET"
+        },
+        "coating": {
+          "in": [
+            "무광코팅",
+            "유광코팅",
+            "코팅 지정"
+          ]
+        }
+      },
+      "message": "투명 명함은 정전기 때문에 코팅이 어렵습니다.",
+      "source": {
+        "vendor": "레드프린팅",
+        "url": "https://www.redprinting.co.kr/ko/guide3/view/business-card",
+        "quote": "원단 특성상 인쇄 및 후가공 과정 중 스크래치가 발생할 수 있고, 인쇄 후 심한 정전기로 인해 코팅이 어렵습니다.",
+        "checked": "2026-12-01"
+      },
+      "scope": "레드프린팅 투명 명함"
+    },
+    {
+      "id": "CD-S02",
+      "type": "forbid",
+      "grade": "soft",
+      "when": {
+        "paper": {
+          "in": [
+            "랑데뷰"
+          ]
+        },
+        "coating": {
+          "in": [
+            "무광코팅",
+            "유광코팅",
+            "코팅 지정"
+          ]
+        }
+      },
+      "message": "랑데뷰처럼 질감 있는 종이는 코팅이 뜰 수 있어 권장하지 않습니다.",
+      "source": {
+        "vendor": "레드프린팅",
+        "url": "https://www.redprinting.co.kr/ko/guide3/view/lamination",
+        "quote": "모조지, 랑데부 등 표면에 질감이 있는 종이들은 코팅을 할 경우코팅이 뜨는 현상이 생길 수 있어 권장하지 않습니다.",
+        "checked": "2026-12-01"
+      },
+      "scope": "레드프린팅 코팅 가이드"
+    }
+  ],
+  "lead_time": {
+    "id": "CD-T01",
+    "grade": "soft",
+    "event": "출고",
+    "guide_production_business_days": 2,
+    "observed_date": "2026-12-02",
+    "observation_context": "2026-12-01 고급지 명함 기본 옵션, 비교표 소요일과 화면 출고일은 별개",
+    "guide_add_on_days": 1,
+    "source": {
+      "vendor": "레드프린팅",
+      "url": "https://www.redprinting.co.kr/ko/product/item/BC/BCSPHIG",
+      "quote": "· 제작 기간 : 영업일 기준 2일",
+      "checked": "2026-12-01"
+    },
+    "scope": "레드프린팅 고급 명함 출고"
+  },
+  "vendor_scope": [
+    "레드프린팅",
+    "비즈하우스",
+    "성원애드피아"
+  ],
+  "file_guidance": [
+    {
+      "id": "CD-F01",
+      "property": "bleed_mm_per_edge",
+      "value": 1,
+      "scope": "비즈하우스 기본 명함. 빠른출고·카드형 등 별도 규격",
+      "source": {
+        "vendor": "비즈하우스",
+        "url": "https://help.bizhows.com/hc/ko/articles/4483141512857",
+        "quote": "주문하실 명함의 실사이즈에 사방 1mm 씩 추가한 사이즈로 작업해 주세요.",
+        "checked": "2026-12-01"
+      }
+    },
+    {
+      "id": "CD-F02",
+      "property": "min_dpi",
+      "value": 300,
+      "scope": "비즈하우스 명함 파일 가이드",
+      "source": {
+        "vendor": "비즈하우스",
+        "url": "https://help.bizhows.com/hc/ko/articles/4483141512857",
+        "quote": "작업 파일의 해상도는 최소 300dpi 이상으로 작업해 주세요.",
+        "checked": "2026-12-01"
+      }
+    },
+    {
+      "id": "CD-F03",
+      "property": "color_mode",
+      "value": "CMYK",
+      "scope": "비즈하우스 명함 파일 가이드",
+      "source": {
+        "vendor": "비즈하우스",
+        "url": "https://help.bizhows.com/hc/ko/articles/4483141512857",
+        "quote": "파일 주문 시 CMYK로 주문하셔야 화면과 유사한 색으로 인쇄됩니다.",
+        "checked": "2026-12-01"
+      }
+    }
+  ]
+}
