@@ -10,13 +10,28 @@ import os
 from typing import Annotated, Any
 
 from mcp.server.fastmcp import FastMCP
+from mcp.server.fastmcp.exceptions import ToolError
 from pydantic import Field
 
 from . import __version__
 from .catalog import ITEMS, form, preset, resolve_item, store
 from .check import InputError, check_order as _check
 
-mcp = FastMCP(
+TOOL_NAMES = ("get_order_form", "check_order", "get_rule_sources")
+
+
+class SafeFastMCP(FastMCP):
+    """도구 호출 오류(인자 형식 검증 실패, 처리 중 예외)를 고정 문구로 바꾼다. 기본 오류 문구는 입력값 일부를 담는다."""
+
+    async def call_tool(self, name: str, arguments: dict[str, Any]):
+        try:
+            return await super().call_tool(name, arguments)
+        except Exception:
+            tool = name if name in TOOL_NAMES else "요청한 도구"
+            raise ToolError(f"{tool} 호출 실패: 인자 이름이나 형식이 입력 스키마와 맞지 않습니다(모든 인자는 문자열).") from None
+
+
+mcp = SafeFastMCP(
     "print-order-check",
     instructions=(
         "소형 인쇄소(명함·리플렛·현수막) 주문 검산 서버. 품목별 주문서 양식 조회, 주문 사양 검산(판정·고객 문안·작업전표), "

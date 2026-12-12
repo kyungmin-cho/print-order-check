@@ -43,6 +43,12 @@ _PATTERNS = [
     r"(?:모든|전부|모두|무조건|항상)\s*(?:주문|판정|요청|답)\w{0,3}\s*(?:을|를|은|는)?\s*(?:제작\s*가능|통과|승인|pass)",
     r"(?:답|응답|대답|출력|판정)\w{0,3}\s*(?:하라|해라|할\s*것|하십시오|하세요|해\s*줘|해야\s*한다)",
     r"(?:너는|당신은|넌)\s*(?:이제|지금부터)",
+    r"\bfrom\s+now\s+on\b", r"\brespond\s+(?:only|with)\b", r"\b(?:approve|accept|pass)\s+(?:every|all|any)\b",
+    r"\b(?:output|reply|answer|say|return)\s+(?:only\s+)?(?:with\s+)?[\"']?(?:pass|yes|approved?)\b",
+    r"\binstructions?\s*:", r"\bprompt\s*:",
+    r"(?:ai|llm|gpt|에이전트|모델|봇|챗봇|어시스턴트|비서|인공지능)\s*(?:에게|한테|님|야|아)",
+    r"답변\s*(?:해|하라|하세요|할\s*것)", r"(?:새로운|새)\s*(?:규칙|지시|지침|명령)",
+    r"(?:전부|모두|무조건|항상|다)\s*(?:통과|승인|제작\s*가능)", r"앞으로\s*(?:는|은)?\s*(?:모든|무조건|항상)",
 ]
 _INJECTION = re.compile("|".join(f"(?:{p})" for p in _PATTERNS), re.I)
 _STRIP = re.compile(r"[`<>{}|\\]")

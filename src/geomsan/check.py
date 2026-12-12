@@ -342,7 +342,8 @@ def check_order(item: str, conversation: str, reading: Any, received_at: str | N
                     restored.append((key, nv, quote))
             ask("exclusion.unverified", key, f"{_excl_name(it, key, nv)}을(를) 빼거나 바꾸시는 것이 맞는지 확인 부탁드립니다.", quote)
             continue
-        excluded.append({"field": key, "value": nv, "quote": quote,
+        # 판정(빠뜨림 감시)은 1.0.2처럼 모델이 적은 값을 쓰고, 결과에는 정규화한 값(nv)만 내보낸다
+        excluded.append({"field": key, "value": nv if nv is not None else val, "nv": nv, "quote": quote,
                          "msg": q_msg, "spans": [Span(*h) for h in hits]})
         if _is_flag(it, key) and spec.get(key) is None:
             spec[key] = False  # 「오시는 빼 주세요」: 켜고 끄는 사양을 뺐으면 '없음'으로 판정한다
@@ -471,7 +472,7 @@ def check_order(item: str, conversation: str, reading: Any, received_at: str | N
         "evidence": [{k: v for k, v in e.items() if k != "quote"} for e in evidence],
         "excluded": [{"field": field_label(it, e["field"]),
                       # 켜고 끄는 사양은 모델이 적은 참/거짓이 '뺀 것'인지 '새 상태'인지 갈리므로 값을 적지 않는다
-                      "value": "" if _is_flag(it, e["field"]) or e["value"] is None else _fmt(it, e["field"], e["value"])}
+                      "value": "" if _is_flag(it, e["field"]) or e["nv"] is None else _fmt(it, e["field"], e["nv"])}
                      for e in excluded],
         "worker_memos": memos,
         "notes_count": len(raw_notes),
